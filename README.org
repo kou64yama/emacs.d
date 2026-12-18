@@ -1,1 +1,38 @@
 #+title: emacs.d
+
+* Purpose
+
+This repository manages my personal Emacs configuration. The current =init.el= is a minimal configuration that checks the Emacs version. It does not yet configure any additional packages or custom key bindings.
+
+* Installation
+
+** Requirements
+
+- Emacs 31.1 or later
+- Git
+
+** Steps
+
+1. Quit Emacs and move any existing =~/.emacs.d= to another location. Also move any existing =~/.emacs= or =~/.emacs.el= out of the way.
+2. Clone the repository to =~/.emacs.d=.
+
+   #+begin_src sh
+   git clone https://github.com/kou64yama/emacs.d.git ~/.emacs.d
+   #+end_src
+
+3. Start Emacs. It loads =init.el= at startup and reports an error if its version is older than 31.1.
+
+* Usage
+
+Start Emacs as usual. To change the configuration, edit =~/.emacs.d/init.el= and restart Emacs. At present, Emacs uses its default settings apart from the version check.
+
+To update the repository, check for local changes and run:
+
+#+begin_src sh
+cd ~/.emacs.d
+git pull
+#+end_src
+
+* License
+
+This project is licensed under the MIT License. See [[file:LICENSE][LICENSE]] for details.
