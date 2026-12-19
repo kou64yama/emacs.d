@@ -48,6 +48,22 @@ Eglot starts automatically in =bash-ts-mode=. It runs the pinned
 needed. This requires network access and =npx= on Emacs's =exec-path=. The
 configuration registers an Eglot server for Bash only.
 
+** Agent Shell
+
+Run =M-x agent-shell= to choose Codex or OpenCode. Agent Shell and its Emacs
+dependencies are installed by Elpaca. Install and authenticate the agents
+separately: Codex requires the [[https://github.com/agentclientprotocol/codex-acp][codex-acp adapter]], and OpenCode requires the
+[[https://opencode.ai/docs/][OpenCode CLI]]. The =codex-acp= and =opencode= executables must be on
+Emacs's =exec-path=.
+
+When resuming a session, Agent Shell requests the full conversation history.
+Use =M-x agent-shell= to select an existing session, or
+=M-x agent-shell-resume-session= to resume one by ID. Sessions open when Emacs
+exits can also be restored with =M-x agent-shell-restore-all-sessions=. History
+replay requires the agent to support the ACP =session/load= method. For
+OpenCode, resume from the original session directory or another directory in
+the same project.
+
 ** Updating
 
 To update the repository, check for local changes and run:

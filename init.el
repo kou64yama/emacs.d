@@ -122,4 +122,14 @@
   :custom
   (eglot-server-programs '((bash-ts-mode . ("npx" "--yes" "--package=bash-language-server@5.8.1" "bash-language-server" "start")))))
 
+;; Interact with ACP-compatible coding agents.
+(use-package agent-shell
+  :ensure (:host github :repo "xenodium/agent-shell"
+           :ref "3373f1b432bef5b2736f39880106b39ed62e902c")
+  :commands (agent-shell agent-shell-resume-session agent-shell-restore-all-sessions)
+  :custom
+  (agent-shell-agent-configs '(agent-shell-openai-make-codex-config
+                               agent-shell-opencode-make-agent-config))
+  (agent-shell-session-restore-verbosity 'full))
+
 ;;; init.el ends here
