@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "elpaca-debug": {
+      "commit": "c16559abef25f0210b36dc1c789d2632d1b39d7f",
+      "computedHash": "b92b482052deed0b979b4e557e801aa51e2a862c96a87cca6e1beae868ec2f72",
+      "skillPath": ".agents/skills/elpaca-debug/SKILL.md",
+      "source": "progfolio/elpaca",
+      "sourceType": "github"
+    },
+    "elpaca-reproduce": {
+      "commit": "c16559abef25f0210b36dc1c789d2632d1b39d7f",
+      "computedHash": "5022e1c9c80c6a9d4bd82a63c1e0b66c04fca2f038e2b052b32227cdeb803d43",
+      "skillPath": ".agents/skills/elpaca-reproduce/SKILL.md",
+      "source": "progfolio/elpaca",
+      "sourceType": "github"
+    },
+    "elpaca-support": {
+      "commit": "c16559abef25f0210b36dc1c789d2632d1b39d7f",
+      "computedHash": "69f8880dcbe67c129f3c98c9758a9682b3d6a673cd88f51b5b1c12bf7d130357",
+      "skillPath": ".agents/skills/elpaca-support/SKILL.md",
+      "source": "progfolio/elpaca",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

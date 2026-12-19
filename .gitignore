@@ -1,2 +1,8 @@
+# Emacs backup files
 *~
+
+# Native compilation cache
 /eln-cache/
+
+# Elpaca packages and build artifacts
+/elpaca/
