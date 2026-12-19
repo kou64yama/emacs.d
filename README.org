@@ -10,12 +10,15 @@ This repository manages my personal Emacs configuration.
 
 - Emacs 31.1 or later
 - Git
-- Cica font (for graphical frames)
-- Symbols Nerd Font Mono for completion icons in graphical frames; a Nerd Font
-  configured in the terminal for terminal frames
 - Network access to download Elpaca and its packages on first startup
+
+For specific features, install the following as needed:
+
+- Cica font for the configured graphical font
+- Symbols Nerd Font Mono for graphical completion icons, or a Nerd Font
+  configured in the terminal for terminal completion icons
 - Tree-sitter support in Emacs and a C compiler for building grammars
-- Node.js and npm, for the Bash language server
+- Node.js and npm for the Bash language server
 
 ** Steps
 
@@ -67,8 +70,6 @@ Corfu displays in-buffer completion with =M-TAB=, remembers selected candidates
 across sessions, and supports mouse selection in graphical frames. Cape adds
 file and buffer-word completion where the major mode permits fallback sources;
 its commands are also available under =C-c p= (use =C-c p ?= for help).
-If Corfu was installed before its bundled extensions were added to this
-configuration, run =M-x elpaca-rebuild=, select =corfu=, and restart Emacs.
 Completion icons require Symbols Nerd Font Mono in graphical frames; install it
 with =M-x nerd-icons-install-fonts=. In a terminal, configure the terminal to
 use a Nerd Font. Corfu mouse support has platform and terminal limitations.
@@ -133,8 +134,7 @@ OpenCode, resume from the original session directory or another directory in
 the same project.
 
 Agent Shell stores transcripts and screenshots under =user-emacs-directory= in
-=agent-shell/=, separated by project. Existing data in a project's
-=.agent-shell/= directory is not moved automatically.
+=agent-shell/=, separated by project.
 
 ** Updating
 
