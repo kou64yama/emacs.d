@@ -2,10 +2,7 @@
 
 * Purpose
 
-This repository manages my personal Emacs configuration. It uses Elpaca for
-package management and enables EditorConfig support. Graphical frames use the
-Cica font; the menu bar is shown only in macOS graphical frames. Tool bars and
-scroll bars are hidden.
+This repository manages my personal Emacs configuration.
 
 * Installation
 
@@ -32,6 +29,9 @@ scroll bars are hidden.
 
 Start Emacs as usual. To change the configuration, edit =~/.emacs.d/init.el=
 and restart Emacs.
+
+Emacs backup files are disabled in this configuration. Auto-save remains
+enabled and is separate from backup files.
 
 To update the repository, check for local changes and run:
 

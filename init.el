@@ -49,10 +49,14 @@
   ;; Enable use-package :ensure support for Elpaca.
   (elpaca-use-package-mode))
 
-;; Configure frame appearance and use Cica in graphical frames.
+;; Configure editing defaults and frame appearance.
 (use-package emacs
   :ensure nil
   :custom
+  (fill-column 80)
+  (indent-tabs-mode nil)
+  (make-backup-files nil)
+  (inhibit-startup-screen t)
   (tool-bar-mode nil)
   (scroll-bar-mode nil)
   (horizontal-scroll-bar-mode nil)
@@ -73,5 +77,22 @@
   :ensure nil
   :config
   (editorconfig-mode 1))
+
+;; Preserve minibuffer history and file positions across sessions.
+(use-package savehist
+  :ensure nil
+  :config
+  (savehist-mode 1))
+
+(use-package saveplace
+  :ensure nil
+  :config
+  (save-place-mode 1))
+
+;; Refresh unmodified buffers when their files change on disk.
+(use-package autorevert
+  :ensure nil
+  :config
+  (global-auto-revert-mode 1))
 
 ;;; init.el ends here
