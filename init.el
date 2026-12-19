@@ -3,6 +3,8 @@
 (when (version< emacs-version "31.1")
   (error "This configuration requires Emacs 31.1 or later"))
 
+;;; Package management
+
 ;; Install Elpaca ( https://github.com/progfolio/elpaca )
 
 (defvar elpaca-installer-version 0.12)
@@ -58,6 +60,8 @@
   (elpaca-use-package-mode))
 (elpaca-wait)
 
+;;; Editing and appearance
+
 ;; Configure editing defaults and frame appearance.
 (use-package emacs
   :ensure nil
@@ -111,15 +115,20 @@
   :config
   (save-place-mode 1))
 
-;; Use a consistent completion interface throughout Emacs.
+;;; Key discovery
+
 (use-package which-key
   :ensure nil
   :config
   (which-key-mode 1))
 
+;;; Package compatibility
+
 (use-package compat
   :ensure (:host github :repo "emacs-compat/compat")
   :defer t)
+
+;;; In-buffer completion
 
 (use-package corfu
   :ensure (:host github :repo "minad/corfu"
@@ -150,6 +159,8 @@
   :config
   (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
 
+;;; Templates
+
 (use-package tempel
   :ensure (:host github :repo "minad/tempel")
   :bind (("M-+" . tempel-complete)
@@ -167,6 +178,8 @@
            :files (:defaults "templates"))
   :after tempel
   :demand t)
+
+;;; Minibuffer completion and search
 
 (use-package vertico
   :ensure (:host github :repo "minad/vertico")
@@ -259,11 +272,15 @@
   :after (embark consult)
   :demand t)
 
+;;; File synchronization
+
 ;; Refresh unmodified buffers when their files change on disk.
 (use-package autorevert
   :ensure nil
   :config
   (global-auto-revert-mode 1))
+
+;;; Language support
 
 ;; Configure the built-in parser and language client.
 (use-package treesit
@@ -279,6 +296,8 @@
   :custom
   (eglot-server-programs '((bash-ts-mode . ("npx" "--yes" "--package=bash-language-server@5.8.1" "bash-language-server" "start")))))
 
+;;; Terminal
+
 ;; Run a terminal inside Emacs.
 (use-package ghostel
   :ensure (:host github :repo "dakra/ghostel"
@@ -286,6 +305,8 @@
   :commands (ghostel)
   :custom
   (ghostel-module-directory (expand-file-name "ghostel/" user-emacs-directory)))
+
+;;; Coding agents
 
 ;; Interact with ACP-compatible coding agents.
 (use-package agent-shell
