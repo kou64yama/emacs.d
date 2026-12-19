@@ -35,6 +35,32 @@ and restart Emacs.
 Emacs backup files are disabled in this configuration. Auto-save remains
 enabled and is separate from backup files.
 
+** Completion and search
+
+Which-key shows available continuations after a prefix key such as =C-x= or
+=M-g= when you pause for one second.
+
+Vertico displays completion candidates, with Marginalia annotations and
+Orderless matching: enter space-separated terms in any order. In graphical
+frames, Vertico uses a child frame when supported; terminal frames use the
+minibuffer. File completion also supports partial paths and remote hosts.
+Press =M-A= in the minibuffer to cycle through annotations for the current
+completion category.
+
+Use =C-.= for actions on the current candidate or object, =C-;= for a default
+action, and =C-h B= to inspect available bindings. Consult provides =C-x b=
+for buffers, =M-s l= for lines, =M-g g= for a line number, and =M-g i= for
+the current buffer's index. =M-s r= searches with ripgrep, which must be
+installed separately and available on Emacs's =exec-path=. Other useful keys
+include =C-x p b= for project buffers, =C-x r b= for bookmarks, =M-g o= for
+an outline, and =M-s g= or =M-s G= for grep or Git grep. While using isearch,
+=M-s l= switches to Consult line search; =M-r= in the minibuffer searches its
+history. The bindings follow the [[https://github.com/minad/consult#use-package-example][Consult configuration example]].
+
+=M-s d= uses =find=, =M-s c= uses =locate=, =M-s g= uses =grep=, and
+=M-s G= uses Git. The corresponding executable must be available on Emacs's
+=exec-path=; =locate= also requires a configured file database.
+
 ** Language support
 
 Emacs enables its available Tree-sitter modes and installs missing grammars

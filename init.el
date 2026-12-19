@@ -48,6 +48,7 @@
 (elpaca elpaca-use-package
   ;; Enable use-package :ensure support for Elpaca.
   (elpaca-use-package-mode))
+(elpaca-wait)
 
 ;; Configure editing defaults and frame appearance.
 (use-package emacs
@@ -101,6 +102,111 @@
   :ensure nil
   :config
   (save-place-mode 1))
+
+;; Use a consistent completion interface throughout Emacs.
+(use-package which-key
+  :ensure nil
+  :config
+  (which-key-mode 1))
+
+(use-package vertico
+  :ensure (:host github :repo "minad/vertico"
+           :ref "9ab32eb91b55a07ab5c72d53578f3970a265fe95")
+  :config
+  (vertico-mode 1))
+
+(use-package posframe
+  :ensure (:host github :repo "tumashu/posframe"
+           :ref "1a6a25c58559ef43821a071c43b23de5cbc3cc3a")
+  :defer t)
+
+(use-package vertico-posframe
+  :ensure (:host github :repo "tumashu/vertico-posframe"
+           :ref "bc0d9caf16ecf48605a3f156b8cc559c51959b15")
+  :after vertico
+  :demand t
+  :config
+  (vertico-posframe-mode 1))
+
+(use-package orderless
+  :ensure (:host github :repo "oantolin/orderless"
+           :ref "d177e267f07817a6cb590a81b4ff4e2fca0ce76a")
+  :custom
+  (completion-styles '(orderless basic))
+  (completion-category-defaults nil)
+  (completion-category-overrides '((file (styles basic partial-completion))))
+  (completion-pcm-leading-wildcard t))
+
+(use-package marginalia
+  :ensure (:host github :repo "minad/marginalia"
+           :ref "9b4e59268028a1e1355d645a5231e427d7fc58f9")
+  :bind (:map minibuffer-local-map
+         ("M-A" . marginalia-cycle))
+  :config
+  (marginalia-mode 1))
+
+(use-package embark
+  :ensure (:host github :repo "oantolin/embark"
+           :ref "87e53827cf6659dcc4ac4e54be9af34aeca44f6e")
+  :bind (("C-." . embark-act)
+         ("C-;" . embark-dwim)
+         ("C-h B" . embark-bindings)))
+
+(use-package consult
+  :ensure (:host github :repo "minad/consult"
+           :ref "a64569f377b8bc0f62e1d2ae0f3ee48ba4a7cc1c")
+  :bind (("C-c M-x" . consult-mode-command)
+         ("C-c h" . consult-history)
+         ("C-c k" . consult-kmacro)
+         ("C-c m" . consult-man)
+         ("C-c i" . consult-info)
+         ([remap Info-search] . consult-info)
+         ("C-x M-:" . consult-complex-command)
+         ("C-x b" . consult-buffer)
+         ("C-x 4 b" . consult-buffer-other-window)
+         ("C-x 5 b" . consult-buffer-other-frame)
+         ("C-x t b" . consult-buffer-other-tab)
+         ("C-x r b" . consult-bookmark)
+         ("C-x p b" . consult-project-buffer)
+         ("M-#" . consult-register-load)
+         ("M-'" . consult-register-store)
+         ("C-M-#" . consult-register)
+         ("M-y" . consult-yank-pop)
+         ("M-g e" . consult-compile-error)
+         ("M-g r" . consult-grep-match)
+         ("M-g f" . consult-flymake)
+         ("M-g g" . consult-goto-line)
+         ("M-g M-g" . consult-goto-line)
+         ("M-g o" . consult-outline)
+         ("M-g m" . consult-mark)
+         ("M-g k" . consult-global-mark)
+         ("M-g i" . consult-imenu)
+         ("M-g I" . consult-imenu-multi)
+         ("M-s d" . consult-find)
+         ("M-s c" . consult-locate)
+         ("M-s g" . consult-grep)
+         ("M-s G" . consult-git-grep)
+         ("M-s r" . consult-ripgrep)
+         ("M-s l" . consult-line)
+         ("M-s L" . consult-line-multi)
+         ("M-s k" . consult-keep-lines)
+         ("M-s u" . consult-focus-lines)
+         ("M-s e" . consult-isearch-history)
+         :map isearch-mode-map
+         ("M-e" . consult-isearch-history)
+         ("M-s e" . consult-isearch-history)
+         ("M-s l" . consult-line)
+         ("M-s L" . consult-line-multi)
+         :map minibuffer-local-map
+         ("M-s" . consult-history)
+         ("M-r" . consult-history)))
+
+(use-package embark-consult
+  :ensure (:host github :repo "oantolin/embark"
+           :ref "87e53827cf6659dcc4ac4e54be9af34aeca44f6e"
+           :files ("embark-consult.el"))
+  :after (embark consult)
+  :demand t)
 
 ;; Refresh unmodified buffers when their files change on disk.
 (use-package autorevert
