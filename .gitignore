@@ -5,6 +5,7 @@
 /history
 /places.eld
 /agent/history
+/agent-shell/
 /eshell/history
 /tramp
 /transient/history.el

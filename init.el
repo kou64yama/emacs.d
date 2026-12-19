@@ -139,6 +139,12 @@
   :custom
   (agent-shell-agent-configs '(agent-shell-openai-make-codex-config
                                agent-shell-opencode-make-agent-config))
+  (agent-shell-dot-subdir-function
+   (lambda (subdir)
+     (expand-file-name subdir
+                       (locate-user-emacs-file
+                        (concat "agent-shell/"
+                                (secure-hash 'sha256 (agent-shell-cwd)))))))
   (agent-shell-session-restore-verbosity 'full))
 
 ;;; init.el ends here

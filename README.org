@@ -73,6 +73,10 @@ replay requires the agent to support the ACP =session/load= method. For
 OpenCode, resume from the original session directory or another directory in
 the same project.
 
+Agent Shell stores transcripts and screenshots under =user-emacs-directory= in
+=agent-shell/=, separated by project. Existing data in a project's
+=.agent-shell/= directory is not moved automatically.
+
 ** Updating
 
 To update the repository, check for local changes and run:
