@@ -49,6 +49,25 @@
   ;; Enable use-package :ensure support for Elpaca.
   (elpaca-use-package-mode))
 
+;; Configure frame appearance and use Cica in graphical frames.
+(use-package emacs
+  :ensure nil
+  :custom
+  (tool-bar-mode nil)
+  (scroll-bar-mode nil)
+  (horizontal-scroll-bar-mode nil)
+  :config
+  (defun my/set-frame-menu-bar (frame)
+    (set-frame-parameter
+     frame 'menu-bar-lines
+     (if (and (eq system-type 'darwin) (display-graphic-p frame)) 1 0)))
+  (add-hook 'after-make-frame-functions #'my/set-frame-menu-bar)
+  (mapc #'my/set-frame-menu-bar (frame-list))
+  :custom-face
+  ;; あのイーハトーヴォのすきとおった風、夏でも底に冷たさをもつ青いそ
+  ;; ら、うつくしい森で飾られたモリーオ市、郊外のぎらぎらひかる草の波。
+  (default ((((type graphic)) (:family "Cica" :height 140)))))
+
 ;; Apply per-project EditorConfig settings.
 (use-package editorconfig
   :ensure nil

@@ -10,6 +10,7 @@ This repository manages my personal Emacs configuration. The current =init.el= i
 
 - Emacs 31.1 or later
 - Git
+- Cica font (for graphical frames)
 
 ** Steps
 
