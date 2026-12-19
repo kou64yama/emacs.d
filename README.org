@@ -11,6 +11,8 @@ This repository manages my personal Emacs configuration.
 - Emacs 31.1 or later
 - Git
 - Cica font (for graphical frames)
+- Symbols Nerd Font Mono for completion icons in graphical frames; a Nerd Font
+  configured in the terminal for terminal frames
 - Network access to download Elpaca and its packages on first startup
 - Tree-sitter support in Emacs and a C compiler for building grammars
 - Node.js and npm, for the Bash language server
@@ -46,6 +48,23 @@ frames, Vertico uses a child frame when supported; terminal frames use the
 minibuffer. File completion also supports partial paths and remote hosts.
 Press =M-A= in the minibuffer to cycle through annotations for the current
 completion category.
+
+Corfu displays in-buffer completion with =M-TAB=, remembers selected candidates
+across sessions, and supports mouse selection in graphical frames. Cape adds
+file and buffer-word completion where the major mode permits fallback sources;
+its commands are also available under =C-c p= (use =C-c p ?= for help).
+If Corfu was installed before its bundled extensions were added to this
+configuration, run =M-x elpaca-rebuild=, select =corfu=, and restart Emacs.
+Completion icons require Symbols Nerd Font Mono in graphical frames; install it
+with =M-x nerd-icons-install-fonts=. In a terminal, configure the terminal to
+use a Nerd Font. Corfu mouse support has platform and terminal limitations.
+
+Tempel includes ready-made templates from tempel-collection. To add your own,
+create a =templates= file in =user-emacs-directory= using the
+[[https://github.com/minad/tempel#template-file-format][Tempel template format]]. Use =M-+= to complete a
+template name at point or =M-*= to choose a template to insert. Exact template
+names are also offered during completion in programming, text and config modes.
+After expansion, use =M-{= and =M-}= to move between fields.
 
 Use =C-.= for actions on the current candidate or object, =C-;= for a default
 action, and =C-h B= to inspect available bindings. Consult provides =C-x b=

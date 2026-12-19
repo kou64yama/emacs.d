@@ -109,6 +109,64 @@
   :config
   (which-key-mode 1))
 
+(use-package compat
+  :ensure (:host github :repo "emacs-compat/compat"
+           :ref "90880f81419577e1d3f68424d2a3adf31e6d663e")
+  :defer t)
+
+(use-package corfu
+  :ensure (:host github :repo "minad/corfu"
+           :ref "af957ae36f7cc9726aa7fe51d37e5d4643e8854a"
+           :files (:defaults "extensions/*.el"))
+  :config
+  (global-corfu-mode 1)
+  (require 'corfu-history)
+  (require 'corfu-mouse)
+  (corfu-history-mode 1)
+  (corfu-mouse-mode 1))
+
+(use-package cape
+  :ensure (:host github :repo "minad/cape"
+           :ref "50bc6187daf9af9df1a802fcbbd91fe4b952fc69")
+  :bind ("C-c p" . cape-prefix-map)
+  :init
+  (add-hook 'completion-at-point-functions #'cape-file t)
+  (add-hook 'completion-at-point-functions #'cape-dabbrev t))
+
+(use-package nerd-icons
+  :ensure (:host github :repo "rainstormstudio/nerd-icons.el"
+           :ref "760ea462e5edd431ec530e4d3a6abb7a4e05f95b"
+           :files (:defaults "data"))
+  :defer t)
+
+(use-package nerd-icons-corfu
+  :ensure (:host github :repo "LuigiPiucco/nerd-icons-corfu"
+           :ref "9b089b31a810328d9b740b35a19eb796eb7a2d8a")
+  :after corfu
+  :demand t
+  :config
+  (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
+
+(use-package tempel
+  :ensure (:host github :repo "minad/tempel"
+           :ref "9299c5d0f35dbb02de2565404a082224c4d11654")
+  :bind (("M-+" . tempel-complete)
+         ("M-*" . tempel-insert))
+  :init
+  (defun my/tempel-setup-capf ()
+    "Offer exact template matches before other completion sources."
+    (add-hook 'completion-at-point-functions #'tempel-expand nil t))
+  (add-hook 'conf-mode-hook #'my/tempel-setup-capf)
+  (add-hook 'prog-mode-hook #'my/tempel-setup-capf)
+  (add-hook 'text-mode-hook #'my/tempel-setup-capf))
+
+(use-package tempel-collection
+  :ensure (:host github :repo "Crandel/tempel-collection"
+           :ref "5b9dd2385c9750746021ee897a482d9be5ce4a28"
+           :files (:defaults "templates"))
+  :after tempel
+  :demand t)
+
 (use-package vertico
   :ensure (:host github :repo "minad/vertico"
            :ref "9ab32eb91b55a07ab5c72d53578f3970a265fe95")
