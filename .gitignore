@@ -4,6 +4,13 @@
 # Emacs session state
 /history
 /places.eld
+/agent/history
+/eshell/history
+/tramp
+/transient/history.el
+
+# Ghostel native module
+/ghostel/
 
 # Native compilation cache
 /eln-cache/
