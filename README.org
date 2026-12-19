@@ -2,7 +2,10 @@
 
 * Purpose
 
-This repository manages my personal Emacs configuration. The current =init.el= is a minimal configuration that checks the Emacs version. It does not yet configure any additional packages or custom key bindings.
+This repository manages my personal Emacs configuration. It uses Elpaca for
+package management and enables EditorConfig support. Graphical frames use the
+Cica font; the menu bar is shown only in macOS graphical frames. Tool bars and
+scroll bars are hidden.
 
 * Installation
 
@@ -11,6 +14,7 @@ This repository manages my personal Emacs configuration. The current =init.el= i
 - Emacs 31.1 or later
 - Git
 - Cica font (for graphical frames)
+- Network access to download Elpaca and its packages on first startup
 
 ** Steps
 
@@ -21,11 +25,13 @@ This repository manages my personal Emacs configuration. The current =init.el= i
    git clone https://github.com/kou64yama/emacs.d.git ~/.emacs.d
    #+end_src
 
-3. Start Emacs. It loads =init.el= at startup and reports an error if its version is older than 31.1.
+3. Start Emacs. It loads =init.el= and installs Elpaca and its packages on the
+   first run. Emacs reports an error if its version is older than 31.1.
 
 * Usage
 
-Start Emacs as usual. To change the configuration, edit =~/.emacs.d/init.el= and restart Emacs. At present, Emacs uses its default settings apart from the version check.
+Start Emacs as usual. To change the configuration, edit =~/.emacs.d/init.el=
+and restart Emacs.
 
 To update the repository, check for local changes and run:
 
