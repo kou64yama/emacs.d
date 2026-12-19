@@ -54,6 +54,13 @@ write the lock file again. Review the resulting changes before committing them.
 Elpaca and =elpaca-use-package= share a source repository, so update them
 together.
 
+** Version control
+
+Press =C-x g= to open Magit's status buffer for the current Git repository.
+Diff-hl marks uncommitted changes beside version-controlled files and refreshes
+its indicators after Magit refreshes. Indicators normally update when files
+are saved.
+
 ** Completion and search
 
 Which-key shows available continuations after a prefix key such as =C-x= or

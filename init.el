@@ -280,6 +280,19 @@
   :config
   (global-auto-revert-mode 1))
 
+;;; Version control
+
+(use-package magit
+  :ensure (:host github :repo "magit/magit")
+  :bind ("C-x g" . magit-status))
+
+(use-package diff-hl
+  :ensure (:host github :repo "dgutov/diff-hl")
+  :demand t
+  :hook (magit-post-refresh . diff-hl-magit-post-refresh)
+  :config
+  (global-diff-hl-mode 1))
+
 ;;; Language support
 
 ;; Configure the built-in parser and language client.
