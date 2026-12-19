@@ -4,6 +4,7 @@
 # Emacs session state
 /history
 /places.eld
+/projects.eld
 /agent/history
 /agent-shell/
 /eshell/history
