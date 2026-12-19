@@ -122,6 +122,15 @@
   :custom
   (eglot-server-programs '((bash-ts-mode . ("npx" "--yes" "--package=bash-language-server@5.8.1" "bash-language-server" "start")))))
 
+;; Run a terminal inside Emacs.
+(use-package ghostel
+  :ensure (:host github :repo "dakra/ghostel"
+           :ref "bb3c15d122ff6349d4e5960afbfbe0f34c9adb51"
+           :files (:defaults "etc" "src" "vendor" "build.zig" "build.zig.zon" "symbols.map"))
+  :commands (ghostel)
+  :custom
+  (ghostel-module-directory (expand-file-name "ghostel/" user-emacs-directory)))
+
 ;; Interact with ACP-compatible coding agents.
 (use-package agent-shell
   :ensure (:host github :repo "xenodium/agent-shell"

@@ -48,6 +48,15 @@ Eglot starts automatically in =bash-ts-mode=. It runs the pinned
 needed. This requires network access and =npx= on Emacs's =exec-path=. The
 configuration registers an Eglot server for Bash only.
 
+** Ghostel
+
+Run =M-x ghostel= to open a terminal. Ghostel requires Emacs dynamic module
+support. On first use, it offers to download a prebuilt native module or build
+one from source. Prebuilt modules require network access; source builds require
+Zig 0.17.x. See the [[https://github.com/dakra/ghostel#requirements][Ghostel requirements]] for supported platforms and architectures.
+The module is stored under =user-emacs-directory= so Elpaca rebuilds do not
+remove it.
+
 ** Agent Shell
 
 Run =M-x agent-shell= to choose Codex or OpenCode. Agent Shell and its Emacs
