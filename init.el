@@ -61,16 +61,29 @@
   (scroll-bar-mode nil)
   (horizontal-scroll-bar-mode nil)
   :config
+  ;; あのイーハトーヴォのすきとおった風、夏でも底に冷たさをもつ青いそら、
+  ;; うつくしい森で飾られたモリーオ市、郊外のぎらぎらひかる草の波。
+  (defconst my/font-family "Cica")
+
+  ;; Set the face and Japanese fontset for each graphical frame.
+  (defun my/set-frame-font (frame)
+    (when (display-graphic-p frame)
+      (with-selected-frame frame
+        (when (find-font (font-spec :family my/font-family))
+          (set-face-attribute 'default frame :family my/font-family :height 140)
+          (dolist (script '(han kana japanese-jisx0208))
+            (set-fontset-font nil script (font-spec :family my/font-family)
+                              frame 'prepend))))))
+  (add-hook 'after-make-frame-functions #'my/set-frame-font)
+  (mapc #'my/set-frame-font (frame-list))
+
+  ;; Show the menu bar only in macOS graphical frames.
   (defun my/set-frame-menu-bar (frame)
     (set-frame-parameter
      frame 'menu-bar-lines
      (if (and (eq system-type 'darwin) (display-graphic-p frame)) 1 0)))
   (add-hook 'after-make-frame-functions #'my/set-frame-menu-bar)
-  (mapc #'my/set-frame-menu-bar (frame-list))
-  :custom-face
-  ;; あのイーハトーヴォのすきとおった風、夏でも底に冷たさをもつ青いそ
-  ;; ら、うつくしい森で飾られたモリーオ市、郊外のぎらぎらひかる草の波。
-  (default ((((type graphic)) (:family "Cica" :height 140)))))
+  (mapc #'my/set-frame-menu-bar (frame-list)))
 
 ;; Apply per-project EditorConfig settings.
 (use-package editorconfig
