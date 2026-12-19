@@ -9,10 +9,18 @@
 (defvar elpaca-directory (expand-file-name "elpaca/" user-emacs-directory))
 (defvar elpaca-builds-directory (expand-file-name "builds/" elpaca-directory))
 (defvar elpaca-sources-directory (expand-file-name "sources/" elpaca-directory))
+(defvar elpaca-lock-file (expand-file-name "elpaca-lock.el" user-emacs-directory))
 (defvar elpaca-order '(elpaca :repo "https://github.com/progfolio/elpaca.git"
-                              :ref nil :depth 1 :inherit ignore
+                              :depth nil :inherit ignore
                               :files (:defaults "elpaca-test.el" (:exclude "extensions"))
                               :build (:not elpaca-activate)))
+(let* ((lock (with-temp-buffer
+               (insert-file-contents elpaca-lock-file)
+               (read (current-buffer))))
+       (ref (plist-get (plist-get (cdr (assq 'elpaca lock)) :recipe) :ref)))
+  (unless (and (stringp ref) (string-match-p "\\`[[:xdigit:]]\\{40\\}\\'" ref))
+    (error "Elpaca lock file is missing a valid Elpaca commit"))
+  (setcdr elpaca-order (plist-put (cdr elpaca-order) :ref ref)))
 (let* ((repo  (expand-file-name "elpaca/" elpaca-sources-directory))
        (build (expand-file-name "elpaca/" elpaca-builds-directory))
        (order (cdr elpaca-order))
@@ -110,13 +118,11 @@
   (which-key-mode 1))
 
 (use-package compat
-  :ensure (:host github :repo "emacs-compat/compat"
-           :ref "90880f81419577e1d3f68424d2a3adf31e6d663e")
+  :ensure (:host github :repo "emacs-compat/compat")
   :defer t)
 
 (use-package corfu
   :ensure (:host github :repo "minad/corfu"
-           :ref "af957ae36f7cc9726aa7fe51d37e5d4643e8854a"
            :files (:defaults "extensions/*.el"))
   :config
   (global-corfu-mode 1)
@@ -126,8 +132,7 @@
   (corfu-mouse-mode 1))
 
 (use-package cape
-  :ensure (:host github :repo "minad/cape"
-           :ref "50bc6187daf9af9df1a802fcbbd91fe4b952fc69")
+  :ensure (:host github :repo "minad/cape")
   :bind ("C-c p" . cape-prefix-map)
   :init
   (add-hook 'completion-at-point-functions #'cape-file t)
@@ -135,21 +140,18 @@
 
 (use-package nerd-icons
   :ensure (:host github :repo "rainstormstudio/nerd-icons.el"
-           :ref "760ea462e5edd431ec530e4d3a6abb7a4e05f95b"
            :files (:defaults "data"))
   :defer t)
 
 (use-package nerd-icons-corfu
-  :ensure (:host github :repo "LuigiPiucco/nerd-icons-corfu"
-           :ref "9b089b31a810328d9b740b35a19eb796eb7a2d8a")
+  :ensure (:host github :repo "LuigiPiucco/nerd-icons-corfu")
   :after corfu
   :demand t
   :config
   (add-to-list 'corfu-margin-formatters #'nerd-icons-corfu-formatter))
 
 (use-package tempel
-  :ensure (:host github :repo "minad/tempel"
-           :ref "9299c5d0f35dbb02de2565404a082224c4d11654")
+  :ensure (:host github :repo "minad/tempel")
   :bind (("M-+" . tempel-complete)
          ("M-*" . tempel-insert))
   :init
@@ -162,33 +164,28 @@
 
 (use-package tempel-collection
   :ensure (:host github :repo "Crandel/tempel-collection"
-           :ref "5b9dd2385c9750746021ee897a482d9be5ce4a28"
            :files (:defaults "templates"))
   :after tempel
   :demand t)
 
 (use-package vertico
-  :ensure (:host github :repo "minad/vertico"
-           :ref "9ab32eb91b55a07ab5c72d53578f3970a265fe95")
+  :ensure (:host github :repo "minad/vertico")
   :config
   (vertico-mode 1))
 
 (use-package posframe
-  :ensure (:host github :repo "tumashu/posframe"
-           :ref "1a6a25c58559ef43821a071c43b23de5cbc3cc3a")
+  :ensure (:host github :repo "tumashu/posframe")
   :defer t)
 
 (use-package vertico-posframe
-  :ensure (:host github :repo "tumashu/vertico-posframe"
-           :ref "bc0d9caf16ecf48605a3f156b8cc559c51959b15")
+  :ensure (:host github :repo "tumashu/vertico-posframe")
   :after vertico
   :demand t
   :config
   (vertico-posframe-mode 1))
 
 (use-package orderless
-  :ensure (:host github :repo "oantolin/orderless"
-           :ref "d177e267f07817a6cb590a81b4ff4e2fca0ce76a")
+  :ensure (:host github :repo "oantolin/orderless")
   :custom
   (completion-styles '(orderless basic))
   (completion-category-defaults nil)
@@ -196,23 +193,20 @@
   (completion-pcm-leading-wildcard t))
 
 (use-package marginalia
-  :ensure (:host github :repo "minad/marginalia"
-           :ref "9b4e59268028a1e1355d645a5231e427d7fc58f9")
+  :ensure (:host github :repo "minad/marginalia")
   :bind (:map minibuffer-local-map
          ("M-A" . marginalia-cycle))
   :config
   (marginalia-mode 1))
 
 (use-package embark
-  :ensure (:host github :repo "oantolin/embark"
-           :ref "87e53827cf6659dcc4ac4e54be9af34aeca44f6e")
+  :ensure (:host github :repo "oantolin/embark")
   :bind (("C-." . embark-act)
          ("C-;" . embark-dwim)
          ("C-h B" . embark-bindings)))
 
 (use-package consult
-  :ensure (:host github :repo "minad/consult"
-           :ref "a64569f377b8bc0f62e1d2ae0f3ee48ba4a7cc1c")
+  :ensure (:host github :repo "minad/consult")
   :bind (("C-c M-x" . consult-mode-command)
          ("C-c h" . consult-history)
          ("C-c k" . consult-kmacro)
@@ -261,7 +255,6 @@
 
 (use-package embark-consult
   :ensure (:host github :repo "oantolin/embark"
-           :ref "87e53827cf6659dcc4ac4e54be9af34aeca44f6e"
            :files ("embark-consult.el"))
   :after (embark consult)
   :demand t)
@@ -289,7 +282,6 @@
 ;; Run a terminal inside Emacs.
 (use-package ghostel
   :ensure (:host github :repo "dakra/ghostel"
-           :ref "bb3c15d122ff6349d4e5960afbfbe0f34c9adb51"
            :files (:defaults "etc" "src" "vendor" "build.zig" "build.zig.zon" "symbols.map"))
   :commands (ghostel)
   :custom
@@ -297,8 +289,7 @@
 
 ;; Interact with ACP-compatible coding agents.
 (use-package agent-shell
-  :ensure (:host github :repo "xenodium/agent-shell"
-           :ref "3373f1b432bef5b2736f39880106b39ed62e902c")
+  :ensure (:host github :repo "xenodium/agent-shell")
   :commands (agent-shell agent-shell-resume-session agent-shell-restore-all-sessions)
   :custom
   (agent-shell-agent-configs '(agent-shell-openai-make-codex-config

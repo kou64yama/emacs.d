@@ -37,6 +37,20 @@ and restart Emacs.
 Emacs backup files are disabled in this configuration. Auto-save remains
 enabled and is separate from backup files.
 
+** Package versions
+
+=elpaca-lock.el= records Elpaca package recipes and Git commits, including
+dependencies and Elpaca itself. Commit changes to this file with configuration
+changes. A package newly added to =init.el= can initially be installed from
+Elpaca's menus; after installation, run =M-x elpaca-write-lock-file= and select
+=elpaca-lock.el= to record it. Restart Emacs before checking the result.
+
+To update a locked package, check out the desired commit in its Elpaca source
+repository, rebuild the package with =M-x elpaca-rebuild=, restart Emacs, and
+write the lock file again. Review the resulting changes before committing them.
+Elpaca and =elpaca-use-package= share a source repository, so update them
+together.
+
 ** Completion and search
 
 Which-key shows available continuations after a prefix key such as =C-x= or
