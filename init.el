@@ -49,4 +49,10 @@
   ;; Enable use-package :ensure support for Elpaca.
   (elpaca-use-package-mode))
 
+;; Apply per-project EditorConfig settings.
+(use-package editorconfig
+  :ensure nil
+  :config
+  (editorconfig-mode 1))
+
 ;;; init.el ends here
