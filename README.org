@@ -12,6 +12,8 @@ This repository manages my personal Emacs configuration.
 - Git
 - Cica font (for graphical frames)
 - Network access to download Elpaca and its packages on first startup
+- Tree-sitter support in Emacs and a C compiler for building grammars
+- Node.js and npm, for the Bash language server
 
 ** Steps
 
@@ -32,6 +34,21 @@ and restart Emacs.
 
 Emacs backup files are disabled in this configuration. Auto-save remains
 enabled and is separate from backup files.
+
+** Language support
+
+Emacs enables its available Tree-sitter modes and installs missing grammars
+when needed. Installing a grammar requires network access, Git and a C compiler,
+and may delay opening a file. If installation fails, Emacs may warn or fail to
+enable the mode. The Bash grammar source and release tag are configured in
+=init.el=; installed grammars are not automatically updated when the tag changes.
+
+Eglot starts automatically in =bash-ts-mode=. It runs the pinned
+=bash-language-server= package via =npx=, which downloads the package when
+needed. This requires network access and =npx= on Emacs's =exec-path=. The
+configuration registers an Eglot server for Bash only.
+
+** Updating
 
 To update the repository, check for local changes and run:
 

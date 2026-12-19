@@ -8,6 +8,9 @@
 # Native compilation cache
 /eln-cache/
 
+# Compiled Tree-sitter grammars
+/tree-sitter/
+
 # Elpaca packages and build artifacts
 /elpaca/
 

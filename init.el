@@ -108,4 +108,18 @@
   :config
   (global-auto-revert-mode 1))
 
+;; Configure the built-in parser and language client.
+(use-package treesit
+  :ensure nil
+  :custom
+  (treesit-language-source-alist '((bash "https://github.com/tree-sitter/tree-sitter-bash" "v0.25.1")))
+  (treesit-auto-install-grammar 'always)
+  (treesit-enabled-modes t))
+
+(use-package eglot
+  :ensure nil
+  :hook ((bash-ts-mode . eglot-ensure))
+  :custom
+  (eglot-server-programs '((bash-ts-mode . ("npx" "--yes" "--package=bash-language-server@5.8.1" "bash-language-server" "start")))))
+
 ;;; init.el ends here
