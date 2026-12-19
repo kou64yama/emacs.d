@@ -1,1 +1,1 @@
-bash scripts/check-commit-title.sh "$1"
+bash scripts/validate-commit-title.sh "$1"
