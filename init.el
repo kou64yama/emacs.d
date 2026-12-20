@@ -119,6 +119,13 @@
   (add-hook 'macos-appearance-change-functions #'my/set-catppuccin-appearance)
   (load-theme 'catppuccin 'no-confirm))
 
+;; Show buffer and editor status in the mode line.
+(use-package doom-modeline
+  :ensure (:host github :repo "seagle0128/doom-modeline")
+  :demand t
+  :config
+  (doom-modeline-mode 1))
+
 ;; Apply per-project EditorConfig settings.
 (use-package editorconfig
   :ensure nil
