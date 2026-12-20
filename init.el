@@ -70,6 +70,7 @@
   (indent-tabs-mode nil)
   (make-backup-files nil)
   (inhibit-startup-screen t)
+  (window-sides-vertical t)
   (tool-bar-mode nil)
   (scroll-bar-mode nil)
   (horizontal-scroll-bar-mode nil)
@@ -328,6 +329,11 @@
   :custom
   (agent-shell-agent-configs '(agent-shell-openai-make-codex-config
                                agent-shell-opencode-make-agent-config))
+  (agent-shell-display-action '((display-buffer-in-side-window)
+                                (side . left)
+                                (window-width . 0.35)
+                                (window-parameters . ((no-delete-other-windows . t)
+                                                      (no-other-window . t)))))
   (agent-shell-dot-subdir-function
    (lambda (subdir)
      (expand-file-name subdir
