@@ -142,6 +142,10 @@ to select a file from the list.
 
 ** Language support
 
+Markdown files open in Markdown mode. Use =C-c C-h= to see its editing
+commands. HTML preview and export require a Markdown processor available on
+Emacs's =exec-path=; customize =markdown-command= if needed.
+
 Emacs enables its available Tree-sitter modes and installs missing grammars
 when needed. Installing a grammar requires network access, Git and a C compiler,
 and may delay opening a file. If installation fails, Emacs may warn or fail to

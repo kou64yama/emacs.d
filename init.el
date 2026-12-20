@@ -404,6 +404,15 @@
 
 ;;; Language support
 
+;; Edit Markdown files.
+(use-package markdown-mode
+  :ensure (:host github :repo "jrblevin/markdown-mode")
+  :custom
+  (markdown-header-scaling t)
+  (markdown-enable-math t)
+  (markdown-enable-html t)
+  (markdown-fontify-code-blocks-natively t))
+
 ;; Configure the built-in parser and language client.
 (use-package treesit
   :ensure nil
