@@ -41,6 +41,44 @@ and restart Emacs.
 Emacs backup files are disabled in this configuration. Auto-save remains
 enabled and is separate from backup files.
 
+** Emacs daemon on macOS
+
+The supplied =contrib/org.gnu.emacs.daemon.plist= runs Emacs as a per-user LaunchAgent.
+It starts the daemon when the agent is loaded at login and restarts it when it
+exits. The plist uses =/opt/homebrew/bin/emacs=; if Emacs is installed
+elsewhere, change the first entry in =ProgramArguments= in the installed copy
+to the absolute path of your Emacs executable. Use Emacs 31.1 or later.
+
+After completing the installation above, install and load the agent:
+
+#+begin_src sh
+mkdir -p ~/Library/LaunchAgents
+cp ~/.emacs.d/contrib/org.gnu.emacs.daemon.plist ~/Library/LaunchAgents/
+# Edit the installed plist if the Emacs executable is at a different path.
+plutil -lint ~/Library/LaunchAgents/org.gnu.emacs.daemon.plist
+launchctl bootstrap "gui/$(id -u)" ~/Library/LaunchAgents/org.gnu.emacs.daemon.plist
+#+end_src
+
+Check its state with =launchctl print "gui/$(id -u)/org.gnu.emacs.daemon"=.
+Connect to the daemon with =emacsclient -c= for a graphical frame or
+=emacsclient -t= for a terminal frame. The agent writes standard output to
+=/tmp/emacs-daemon.out.log= and errors to =/tmp/emacs-daemon.err.log=.
+
+LaunchAgent processes do not necessarily inherit the shell's environment. In
+particular, commands installed outside the agent's =PATH= may need to be added
+to Emacs's =exec-path= or the agent's environment.
+
+To stop the daemon and unload the agent, run:
+
+#+begin_src sh
+launchctl bootout "gui/$(id -u)" ~/Library/LaunchAgents/org.gnu.emacs.daemon.plist
+#+end_src
+
+After changing the installed plist or the Emacs configuration, unload the
+agent and run the =bootstrap= command above again. To prevent it from starting
+at future logins, unload it and remove the installed plist from
+=~/Library/LaunchAgents/=.
+
 ** Tasks and notes
 
 Org Agenda reads tasks from =~/org/inbox.org= and =~/org/tasks.org=. Press
