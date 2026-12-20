@@ -104,6 +104,9 @@
   (add-hook 'after-make-frame-functions #'my/set-frame-menu-bar)
   (mapc #'my/set-frame-menu-bar (frame-list)))
 
+;; Enable mouse input in compatible terminal frames.
+(xterm-mouse-mode 1)
+
 ;; Insert matching delimiters automatically.
 (use-package elec-pair
   :ensure nil
