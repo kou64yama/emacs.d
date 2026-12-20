@@ -129,6 +129,9 @@ an outline, and =M-s g= or =M-s G= for grep or Git grep. While using isearch,
 =M-s l= switches to Consult line search; =M-r= in the minibuffer searches its
 history. The bindings follow the [[https://github.com/minad/consult#use-package-example][Consult configuration example]].
 
+Recentf remembers recently opened files across sessions. Use =M-x recentf-open=
+to select a file from the list.
+
 =M-s d= uses =find=, =M-s c= uses =locate=, =M-s g= uses =grep=, and
 =M-s G= uses Git. The corresponding executable must be available on Emacs's
 =exec-path=; =locate= also requires a configured file database.

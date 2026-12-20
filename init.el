@@ -159,7 +159,12 @@
   :config
   (editorconfig-mode 1))
 
-;; Preserve minibuffer history and file positions across sessions.
+;; Preserve recent files, minibuffer history, and file positions across sessions.
+(use-package recentf
+  :ensure nil
+  :config
+  (recentf-mode 1))
+
 (use-package savehist
   :ensure nil
   :config
