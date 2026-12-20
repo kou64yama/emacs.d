@@ -160,8 +160,12 @@ enable the mode. The Bash grammar source and release tag are configured in
 
 Eglot starts automatically in =bash-ts-mode=. It runs the pinned
 =bash-language-server= package via =npx=, which downloads the package when
-needed. This requires network access and =npx= on Emacs's =exec-path=. The
-configuration registers an Eglot server for Bash only.
+needed. This requires network access and =npx= on Emacs's =exec-path=.
+Eglot also starts automatically in =markdown-mode= and runs Marksman.
+Install the 2026-12-18 release from the [[https://github.com/artempyanykh/marksman/releases/tag/2026-12-18][Marksman releases page]]: download
+the executable for your operating system, rename it to =marksman= (or
+=marksman.exe= on Windows), and place it on Emacs's =exec-path=. On macOS or
+Linux, make it executable with =chmod +x marksman=.
 
 ** Ghostel
 

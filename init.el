@@ -435,9 +435,12 @@
 
 (use-package eglot
   :ensure nil
-  :hook ((bash-ts-mode . eglot-ensure))
+  :hook ((bash-ts-mode . eglot-ensure)
+         (markdown-mode . eglot-ensure))
   :custom
-  (eglot-server-programs '((bash-ts-mode . ("npx" "--yes" "--package=bash-language-server@5.8.1" "bash-language-server" "start")))))
+  (eglot-server-programs
+   '((bash-ts-mode . ("npx" "--yes" "--package=bash-language-server@5.8.1" "bash-language-server" "start"))
+     (markdown-mode . ("marksman" "server")))))
 
 ;;; Terminal
 
