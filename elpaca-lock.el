@@ -1,4 +1,7 @@
-((acp :source "elpaca-menu-lock-file" :recipe
+((drag-stuff :source "elpaca-menu-lock-file" :recipe (:package "drag-stuff" :repo "rejeep/drag-stuff.el" :host github :type git :protocol https :files (:defaults) :ref "6d06d846cd37c052d79acd0f372c13006aa7e7c8"))
+ (expand-region :source "elpaca-menu-lock-file" :recipe (:package "expand-region" :repo "magnars/expand-region.el" :host github :type git :protocol https :files (:defaults) :ref "351279272330cae6cecea941b0033a8dd8bcc4e8"))
+ (multiple-cursors :source "elpaca-menu-lock-file" :recipe (:package "multiple-cursors" :repo "magnars/multiple-cursors.el" :host github :type git :protocol https :files (:defaults) :ref "a2babbea61afecb00db118c79d4afec5b0ead44d"))
+ (acp :source "elpaca-menu-lock-file" :recipe
       (:package "acp" :fetcher github :repo "xenodium/acp.el" :files
                 ("*.el" "*.el.in" "dir" "*.info" "*.texi" "*.texinfo" "doc/dir"
                  "doc/*.info" "doc/*.texi" "doc/*.texinfo" "lisp/*.el"

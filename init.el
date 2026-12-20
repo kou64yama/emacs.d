@@ -99,6 +99,33 @@
   (add-hook 'after-make-frame-functions #'my/set-frame-menu-bar)
   (mapc #'my/set-frame-menu-bar (frame-list)))
 
+;; Insert matching delimiters automatically.
+(use-package elec-pair
+  :ensure nil
+  :config
+  (electric-pair-mode 1))
+
+;; Move the current line or active region.
+(use-package drag-stuff
+  :ensure (:host github :repo "rejeep/drag-stuff.el")
+  :demand t
+  :config
+  (drag-stuff-global-mode 1)
+  (drag-stuff-define-keys))
+
+;; Expand the selection by semantic units.
+(use-package expand-region
+  :ensure (:host github :repo "magnars/expand-region.el")
+  :bind ("C-=" . er/expand-region))
+
+;; Edit matching occurrences together.
+(use-package multiple-cursors
+  :ensure (:host github :repo "magnars/multiple-cursors.el")
+  :bind (("C-S-c C-S-c" . mc/edit-lines)
+         ("C->" . mc/mark-next-like-this)
+         ("C-<" . mc/mark-previous-like-this)
+         ("C-c C-<" . mc/mark-all-like-this)))
+
 ;; Detect macOS appearance changes.
 (use-package macos-appearance
   :ensure nil

@@ -40,6 +40,17 @@ and restart Emacs.
 Emacs backup files are disabled in this configuration. Auto-save remains
 enabled and is separate from backup files.
 
+** Editing
+
+Electric Pair inserts matching delimiters automatically. Drag Stuff moves the
+current line or active region with =M-<up>= and =M-<down>=, and the current
+word or active region with =M-<left>= and =M-<right>=. Use ~C-=~ to expand
+the selection.
+
+With an active region, =C->= and =C-<= add the next or previous matching
+occurrence, and =C-c C-<= selects all matches. Use =C-S-c C-S-c= to edit the
+selected lines simultaneously; press =RET= to finish editing.
+
 ** Appearance
 
 Catppuccin follows the macOS appearance, using Latte in light mode and Mocha
