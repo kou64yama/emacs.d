@@ -43,9 +43,13 @@ enabled and is separate from backup files.
 
 ** Tasks and notes
 
-Org Agenda reads tasks from =~/org/tasks.org=. Press =C-c a= to open the
-agenda, or =C-c c t= to capture a TODO in that file. Finish a capture with
-=C-c C-c=. The configuration creates the directories and task file if needed.
+Org Agenda reads tasks from =~/org/inbox.org= and =~/org/tasks.org=. Press
+=C-c a= to open the agenda, =C-c c i= to capture an inbox entry, or =C-c c t=
+to capture a TODO in the task file. Finish a capture with =C-c C-c=. The
+configuration creates the Org directory and inbox file if needed.
+
+Org files open with only top-level headings visible by default. Press =TAB= on
+a heading to expand it; a file's =#+STARTUP= setting can override the default.
 
 Org-roam stores notes in =~/org/roam/= and keeps its database synchronized.
 Press =C-c n f= to find or create a note, and =C-c n i= to insert a link to a

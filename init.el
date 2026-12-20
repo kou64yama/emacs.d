@@ -349,9 +349,13 @@
   :init
   (setq org-directory (expand-file-name "~/org/")
         org-hide-emphasis-markers t
-        org-agenda-files (list (expand-file-name "tasks.org" org-directory))
+        org-startup-folded 'fold
+        org-agenda-files (list (expand-file-name "inbox.org" org-directory)
+                               (expand-file-name "tasks.org" org-directory))
         org-capture-templates
-        `(("t" "Task" entry (file ,(car org-agenda-files))
+        `(("i" "Inbox" entry (file (expand-file-name "inbox.org" org-directory))
+           "* %?\n")
+          ("t" "Task" entry (file (expand-file-name "tasks.org" org-directory))
            "* TODO %?\n")))
   (make-directory org-directory t)
   (unless (file-exists-p (car org-agenda-files))
