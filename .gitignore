@@ -3,6 +3,7 @@
 
 # Emacs session state
 /history
+/org-roam.db
 /places.eld
 /projects.eld
 /recentf.eld

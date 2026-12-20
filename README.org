@@ -51,6 +51,10 @@ Org-roam stores notes in =~/org/roam/= and keeps its database synchronized.
 Press =C-c n f= to find or create a note, and =C-c n i= to insert a link to a
 note. Tasks in Roam notes are not included in the agenda.
 
+Org Modern styles Org buffers and the agenda. Org Appear reveals hidden
+emphasis markers at point. Org Bars adds indentation guides on graphical
+displays with XPM image support; Org Modern's headline styling remains enabled.
+
 ** Editing
 
 Electric Pair inserts matching delimiters automatically. Drag Stuff moves the

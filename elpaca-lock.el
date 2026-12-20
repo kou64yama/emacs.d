@@ -146,6 +146,37 @@
                       :source "MELPA" :id orderless :host github :ref
                       "d177e267f07817a6cb590a81b4ff4e2fca0ce76a" :type git
                       :protocol https :inherit t :depth treeless))
+ (org-appear :source "elpaca-menu-lock-file" :recipe
+             (:package "org-appear" :fetcher github :repo "awth13/org-appear"
+                       :files
+                       ("*.el" "*.el.in" "dir" "*.info" "*.texi" "*.texinfo"
+                        "doc/dir" "doc/*.info" "doc/*.texi" "doc/*.texinfo"
+                        "lisp/*.el" "docs/dir" "docs/*.info" "docs/*.texi"
+                        "docs/*.texinfo"
+                        (:exclude ".dir-locals.el" "test.el" "tests.el"
+                                  "*-test.el" "*-tests.el" "LICENSE" "README*"
+                                  "*-pkg.el"))
+                       :source "MELPA" :id org-appear :host github :type git
+                       :protocol https :inherit t :depth treeless :ref
+                       "77d23efec5f5c25fc0798364d2b51a3ce3d8d518"))
+ (org-bars :source "elpaca-menu-lock-file" :recipe
+           (:source "User Declaration" :package "org-bars" :id org-bars :host
+                    github :repo "tonyaldon/org-bars" :type git :protocol https
+                    :inherit t :depth treeless :ref
+                    "59ff8976ce789c0c594fd4756cbeb5354b6178d2"))
+ (org-modern :source "elpaca-menu-lock-file" :recipe
+             (:package "org-modern" :repo "minad/org-modern" :fetcher github
+                       :files
+                       ("*.el" "*.el.in" "dir" "*.info" "*.texi" "*.texinfo"
+                        "doc/dir" "doc/*.info" "doc/*.texi" "doc/*.texinfo"
+                        "lisp/*.el" "docs/dir" "docs/*.info" "docs/*.texi"
+                        "docs/*.texinfo"
+                        (:exclude ".dir-locals.el" "test.el" "tests.el"
+                                  "*-test.el" "*-tests.el" "LICENSE" "README*"
+                                  "*-pkg.el"))
+                       :source "MELPA" :id org-modern :host github :type git
+                       :protocol https :inherit t :depth treeless :ref
+                       "5133c3ccbc494f51fd687a31166098f33d471c95"))
  (org-roam :source "elpaca-menu-lock-file" :recipe
            (:package "org-roam" :fetcher github :repo "org-roam/org-roam" :files
                      (:defaults "extensions/*") :source "MELPA" :id org-roam

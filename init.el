@@ -340,6 +340,7 @@
          ("C-c c" . org-capture))
   :init
   (setq org-directory (expand-file-name "~/org/")
+        org-hide-emphasis-markers t
         org-agenda-files (list (expand-file-name "tasks.org" org-directory))
         org-capture-templates
         `(("t" "Task" entry (file ,(car org-agenda-files))
@@ -347,6 +348,27 @@
   (make-directory org-directory t)
   (unless (file-exists-p (car org-agenda-files))
     (write-region "" nil (car org-agenda-files) nil 'silent nil 'excl)))
+
+(use-package org-modern
+  :ensure (:host github :repo "minad/org-modern")
+  :hook ((org-mode . org-modern-mode)
+         (org-agenda-finalize . org-modern-agenda)))
+
+(use-package org-appear
+  :ensure (:host github :repo "awth13/org-appear")
+  :hook (org-mode . org-appear-mode))
+
+(use-package org-bars
+  :ensure (:host github :repo "tonyaldon/org-bars")
+  :commands org-bars-mode
+  :init
+  (setq org-bars-with-dynamic-stars-p nil)
+  :preface
+  (defun my/org-bars-maybe-enable ()
+    "Enable Org bars when the display supports XPM images."
+    (when (and (display-graphic-p) (image-type-available-p 'xpm))
+      (org-bars-mode 1)))
+  :hook (org-mode . my/org-bars-maybe-enable))
 
 (use-package org-roam
   :ensure (:host github :repo "org-roam/org-roam")
