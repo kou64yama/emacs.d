@@ -68,6 +68,9 @@ selected lines simultaneously; press =RET= to finish editing.
 
 ** Appearance
 
+Use =M-x olivetti-mode= to center the text in the current buffer. Run it
+again to restore the original layout.
+
 Catppuccin follows the macOS appearance, using Latte in light mode and Mocha
 in dark mode. Changes may take up to five seconds to appear. On other systems,
 Catppuccin uses its default Mocha flavor.

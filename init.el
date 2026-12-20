@@ -62,6 +62,11 @@
 
 ;;; Editing and appearance
 
+;; Center text in the current buffer.
+(use-package olivetti
+  :ensure (:host github :repo "rnkn/olivetti")
+  :commands olivetti-mode)
+
 ;; Configure editing defaults and frame appearance.
 (use-package emacs
   :ensure nil
