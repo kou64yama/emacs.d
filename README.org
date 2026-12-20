@@ -51,6 +51,9 @@ Org-roam stores notes in =~/org/roam/= and keeps its database synchronized.
 Press =C-c n f= to find or create a note, and =C-c n i= to insert a link to a
 note. Tasks in Roam notes are not included in the agenda.
 
+Press =C-c n u= to start Org-roam UI and open its graph in a browser. Press it
+again to stop the local UI server. The graph updates as notes are saved.
+
 Org Modern styles Org buffers and the agenda. Org Appear reveals hidden
 emphasis markers at point. Org Bars adds indentation guides on graphical
 displays with XPM image support; Org Modern's headline styling remains enabled.

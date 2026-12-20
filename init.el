@@ -386,6 +386,13 @@
   :config
   (org-roam-db-autosync-mode 1))
 
+(use-package org-roam-ui
+  :ensure (:host github :repo "org-roam/org-roam-ui"
+           :files (:defaults "out"))
+  :bind ("C-c n u" . org-roam-ui-mode)
+  :init
+  (setq httpd-host 'local))
+
 ;;; File synchronization
 
 ;; Refresh unmodified buffers when their files change on disk.
