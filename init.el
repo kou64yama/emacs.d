@@ -361,6 +361,10 @@
   (unless (file-exists-p (car org-agenda-files))
     (write-region "" nil (car org-agenda-files) nil 'silent nil 'excl)))
 
+(use-package org-ql
+  :ensure (:host github :repo "alphapapa/org-ql")
+  :commands (org-ql-search))
+
 (use-package org-modern
   :ensure (:host github :repo "minad/org-modern")
   :hook ((org-mode . org-modern-mode)

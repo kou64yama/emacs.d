@@ -51,6 +51,9 @@ configuration creates the Org directory and inbox file if needed.
 Org files open with only top-level headings visible by default. Press =TAB= on
 a heading to expand it; a file's =#+STARTUP= setting can override the default.
 
+Run =M-x org-ql-search= to search Org buffers or agenda files with org-ql
+queries. Select =agenda= when prompted to search the agenda files.
+
 Org-roam stores notes in =~/org/roam/= and keeps its database synchronized.
 Press =C-c n f= to find or create a note, and =C-c n i= to insert a link to a
 note. Tasks in Roam notes are not included in the agenda.
