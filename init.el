@@ -99,6 +99,26 @@
   (add-hook 'after-make-frame-functions #'my/set-frame-menu-bar)
   (mapc #'my/set-frame-menu-bar (frame-list)))
 
+;; Detect macOS appearance changes.
+(use-package macos-appearance
+  :ensure nil
+  :load-path (lambda () (expand-file-name "lisp" user-emacs-directory))
+  :hook (elpaca-after-init . macos-appearance-mode))
+
+;; Keep Catppuccin in sync with the macOS light or dark appearance.
+(use-package catppuccin-theme
+  :ensure (:host github :repo "catppuccin/emacs")
+  :no-require t
+  :config
+  (defun my/set-catppuccin-appearance (appearance)
+    "Set the Catppuccin flavor for APPEARANCE."
+    (pcase appearance
+      ('light (setq catppuccin-flavor 'latte))
+      ('dark (setq catppuccin-flavor 'mocha)))
+    (catppuccin-reload))
+  (add-hook 'macos-appearance-change-functions #'my/set-catppuccin-appearance)
+  (load-theme 'catppuccin 'no-confirm))
+
 ;; Apply per-project EditorConfig settings.
 (use-package editorconfig
   :ensure nil

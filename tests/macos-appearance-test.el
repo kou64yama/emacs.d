@@ -1,0 +1,53 @@
+;;; macos-appearance-test.el --- Tests for macOS appearance -*- lexical-binding: t; -*-
+
+(require 'ert)
+(require 'cl-lib)
+(require 'macos-appearance)
+
+(ert-deftest macos-appearance-read-preferences ()
+  (let ((system-type 'darwin))
+    (cl-letf (((symbol-function 'call-process)
+               (lambda (&rest _) (insert "{\n    AppleInterfaceStyle = Dark;\n}\n") 0)))
+      (should (eq (macos-appearance--read) 'dark)))
+    (cl-letf (((symbol-function 'call-process)
+               (lambda (&rest _) (insert "{\n}\n") 0)))
+      (should (eq (macos-appearance--read) 'light)))
+    (cl-letf (((symbol-function 'call-process) (lambda (&rest _) 1)))
+      (should-not (macos-appearance--read)))
+    (cl-letf (((symbol-function 'call-process) (lambda (&rest _) (signal 'file-missing nil))))
+      (should-not (macos-appearance--read)))))
+
+(ert-deftest macos-appearance-notifies-only-on-changes ()
+  (let ((macos-appearance--current nil)
+        (macos-appearance-change-functions nil)
+        (appearance 'light)
+        seen)
+    (add-hook 'macos-appearance-change-functions (lambda (value) (push value seen)))
+    (cl-letf (((symbol-function 'macos-appearance--read) (lambda () appearance)))
+      (macos-appearance--update)
+      (macos-appearance--update)
+      (setq appearance nil)
+      (macos-appearance--update)
+      (setq appearance 'dark)
+      (macos-appearance--update)
+      (should (equal seen '(dark light))))))
+
+(ert-deftest macos-appearance-mode-manages-timer ()
+  (let ((system-type 'darwin)
+        (macos-appearance--timer nil)
+        (macos-appearance--current nil)
+        (macos-appearance-mode nil))
+    (cl-letf (((symbol-function 'macos-appearance--read) (lambda () 'light)))
+      (unwind-protect
+          (progn
+            (macos-appearance-mode 1)
+            (let ((timer macos-appearance--timer))
+              (should (timerp timer))
+              (macos-appearance-mode 1)
+              (should (eq timer macos-appearance--timer)))
+            (macos-appearance-mode -1)
+            (should-not macos-appearance--timer)
+            (should-not macos-appearance--current))
+        (macos-appearance-mode -1)))))
+
+;;; macos-appearance-test.el ends here

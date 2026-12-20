@@ -40,6 +40,12 @@ and restart Emacs.
 Emacs backup files are disabled in this configuration. Auto-save remains
 enabled and is separate from backup files.
 
+** Appearance
+
+Catppuccin follows the macOS appearance, using Latte in light mode and Mocha
+in dark mode. Changes may take up to five seconds to appear. On other systems,
+Catppuccin uses its default Mocha flavor.
+
 ** Package versions
 
 =elpaca-lock.el= records Elpaca package recipes and Git commits, including

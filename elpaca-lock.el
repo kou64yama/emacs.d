@@ -30,6 +30,11 @@
                  :source "MELPA" :id cape :host github :ref
                  "50bc6187daf9af9df1a802fcbbd91fe4b952fc69" :type git :protocol
                  https :inherit t :depth treeless))
+ (catppuccin-theme :source "elpaca-menu-lock-file" :recipe
+                   (:package "catppuccin-theme" :id catppuccin-theme
+                    :host github :repo "catppuccin/emacs" :type git
+                    :protocol https :inherit t :depth treeless
+                    :ref "56c3cbe1fee8b04dd7331738df1a0b9bdc6f71bd"))
  (compat :source "elpaca-menu-lock-file" :recipe
          (:package "compat" :repo "emacs-compat/compat" :tar "31.1.0.0" :host
                    github :files ("*" (:exclude ".git")) :source "GNU ELPA" :id
