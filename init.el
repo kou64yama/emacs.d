@@ -327,6 +327,33 @@
   :after (embark consult)
   :demand t)
 
+;;; Tasks and notes
+
+(use-package org
+  :ensure nil
+  :bind (("C-c a" . org-agenda)
+         ("C-c c" . org-capture))
+  :init
+  (setq org-directory (expand-file-name "~/org/")
+        org-agenda-files (list (expand-file-name "tasks.org" org-directory))
+        org-capture-templates
+        `(("t" "Task" entry (file ,(car org-agenda-files))
+           "* TODO %?\n")))
+  (make-directory org-directory t)
+  (unless (file-exists-p (car org-agenda-files))
+    (write-region "" nil (car org-agenda-files) nil 'silent nil 'excl)))
+
+(use-package org-roam
+  :ensure (:host github :repo "org-roam/org-roam")
+  :demand t
+  :bind (("C-c n f" . org-roam-node-find)
+         ("C-c n i" . org-roam-node-insert))
+  :init
+  (setq org-roam-directory (expand-file-name "roam/" org-directory))
+  (make-directory org-roam-directory t)
+  :config
+  (org-roam-db-autosync-mode 1))
+
 ;;; File synchronization
 
 ;; Refresh unmodified buffers when their files change on disk.

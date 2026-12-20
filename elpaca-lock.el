@@ -76,6 +76,11 @@
                                "Elpaca extensions" :id elpaca-use-package :type
                                git :protocol https :inherit t :depth treeless
                                :ref "c16559abef25f0210b36dc1c789d2632d1b39d7f"))
+ (emacsql :source "elpaca-menu-lock-file" :recipe
+          (:package "emacsql" :fetcher github :repo "magit/emacsql" :files
+                    (:defaults "README.org") :source "MELPA" :id emacsql :type
+                    git :protocol https :inherit t :depth treeless :ref
+                    "7a4c607912c8fdd1fca4def4915d68f43b12d4da"))
  (embark :source "elpaca-menu-lock-file" :recipe
          (:package "embark" :repo "oantolin/embark" :fetcher github :files
                    ("embark.el" "embark-org.el" "embark.texi") :source "MELPA"
@@ -141,6 +146,11 @@
                       :source "MELPA" :id orderless :host github :ref
                       "d177e267f07817a6cb590a81b4ff4e2fca0ce76a" :type git
                       :protocol https :inherit t :depth treeless))
+ (org-roam :source "elpaca-menu-lock-file" :recipe
+           (:package "org-roam" :fetcher github :repo "org-roam/org-roam" :files
+                     (:defaults "extensions/*") :source "MELPA" :id org-roam
+                     :host github :type git :protocol https :inherit t :depth
+                     treeless :ref "903bd4ec56d29247990d005ed9052c201e18b812"))
  (posframe :source "elpaca-menu-lock-file" :recipe
            (:package "posframe" :fetcher github :repo "tumashu/posframe" :files
                      ("*.el" "*.el.in" "dir" "*.info" "*.texi" "*.texinfo"

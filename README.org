@@ -19,6 +19,7 @@ For specific features, install the following as needed:
   configured in the terminal for terminal completion icons
 - Tree-sitter support in Emacs and a C compiler for building grammars
 - Node.js and npm for the Bash language server
+- SQLite support in Emacs for Org-roam
 
 ** Steps
 
@@ -39,6 +40,16 @@ and restart Emacs.
 
 Emacs backup files are disabled in this configuration. Auto-save remains
 enabled and is separate from backup files.
+
+** Tasks and notes
+
+Org Agenda reads tasks from =~/org/tasks.org=. Press =C-c a= to open the
+agenda, or =C-c c t= to capture a TODO in that file. Finish a capture with
+=C-c C-c=. The configuration creates the directories and task file if needed.
+
+Org-roam stores notes in =~/org/roam/= and keeps its database synchronized.
+Press =C-c n f= to find or create a note, and =C-c n i= to insert a link to a
+note. Tasks in Roam notes are not included in the agenda.
 
 ** Editing
 
