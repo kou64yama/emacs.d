@@ -1,12 +1,12 @@
-#+title: emacs.d
+* emacs.d
 
-* Purpose
+** Purpose
 
 This repository manages my personal Emacs configuration.
 
-* Installation
+** Installation
 
-** Requirements
+*** Requirements
 
 - Emacs 31.1 or later
 - Git
@@ -21,7 +21,7 @@ For specific features, install the following as needed:
 - Node.js 22.22.1 or later and npm for the Bash and web language servers
 - SQLite support in Emacs for Org-roam
 
-** Steps
+*** Steps
 
 1. Quit Emacs and move any existing =~/.emacs.d= to another location. Also move any existing =~/.emacs= or =~/.emacs.el= out of the way.
 2. Clone the repository to =~/.emacs.d=.
@@ -33,7 +33,7 @@ For specific features, install the following as needed:
 3. Start Emacs. It loads =init.el= and installs Elpaca and its packages on the
    first run. Emacs reports an error if its version is older than 31.1.
 
-* Usage
+** Usage
 
 Start Emacs as usual. To change the configuration, edit =~/.emacs.d/init.el=
 and restart Emacs.
@@ -41,7 +41,7 @@ and restart Emacs.
 Emacs backup files are disabled in this configuration. Auto-save remains
 enabled and is separate from backup files.
 
-** Emacs daemon on macOS
+*** Emacs daemon on macOS
 
 The supplied =contrib/org.gnu.emacs.daemon.plist= runs Emacs as a per-user LaunchAgent.
 It starts the daemon when the agent is loaded at login and restarts it when it
@@ -79,7 +79,7 @@ agent and run the =bootstrap= command above again. To prevent it from starting
 at future logins, unload it and remove the installed plist from
 =~/Library/LaunchAgents/=.
 
-** Tasks and notes
+*** Tasks and notes
 
 Org Agenda reads tasks from =~/org/inbox.org= and =~/org/tasks.org=. Press
 =C-c a= to open the agenda, =C-c c i= to capture an inbox entry, or =C-c c t=
@@ -103,7 +103,7 @@ Org Modern styles Org buffers and the agenda. Org Appear reveals hidden
 emphasis markers at point. Org Bars adds indentation guides on graphical
 displays with XPM image support; Org Modern's headline styling remains enabled.
 
-** Editing
+*** Editing
 
 Electric Pair inserts matching delimiters automatically. Drag Stuff moves the
 current line or active region with =M-<up>= and =M-<down>=, and the current
@@ -114,7 +114,7 @@ With an active region, =C->= and =C-<= add the next or previous matching
 occurrence, and =C-c C-<= selects all matches. Use =C-S-c C-S-c= to edit the
 selected lines simultaneously; press =RET= to finish editing.
 
-** Appearance
+*** Appearance
 
 Olivetti centers text automatically in Markdown, Org, Agent Shell, and Agent
 Shell viewport buffers. Use =M-x olivetti-mode= to toggle it in any buffer.
@@ -137,7 +137,7 @@ it continues to work in the normal command loop.
 Doom Modeline shows buffer and editor status in the mode line. Its graphical
 icons require Symbols Nerd Font Mono; install it with =M-x nerd-icons-install-fonts=.
 
-** Shell environment
+*** Shell environment
 
 On graphical Emacs and when running as a daemon, =exec-path-from-shell=
 copies =PATH= and =MANPATH= from the user's shell at startup. This also updates
@@ -145,7 +145,7 @@ Emacs's =exec-path= so it can find commands installed through the shell
 environment. Shell startup files must export these variables. Terminal Emacs
 instead inherits its environment from the launching terminal.
 
-** Package versions
+*** Package versions
 
 =elpaca-lock.el= records Elpaca package recipes and Git commits, including
 dependencies and Elpaca itself. Commit changes to this file with configuration
@@ -159,14 +159,14 @@ write the lock file again. Review the resulting changes before committing them.
 Elpaca and =elpaca-use-package= share a source repository, so update them
 together.
 
-** Version control
+*** Version control
 
 Press =C-x g= to open Magit's status buffer for the current Git repository.
 Diff-hl marks uncommitted changes beside version-controlled files and refreshes
 its indicators after Magit refreshes. Indicators normally update when files
 are saved.
 
-** Completion and search
+*** Completion and search
 
 Which-key shows available continuations after a prefix key such as =C-x= or
 =M-g= when you pause for one second.
@@ -210,7 +210,7 @@ to select a file from the list.
 =M-s G= uses Git. The corresponding executable must be available on Emacs's
 =exec-path=; =locate= also requires a configured file database.
 
-** Language support
+*** Language support
 
 Markdown files open in Markdown mode. Use =C-c C-h= to see its editing
 commands. HTML preview and export require a Markdown processor available on
@@ -237,7 +237,7 @@ the executable for your operating system, rename it to =marksman= (or
 =marksman.exe= on Windows), and place it on Emacs's =exec-path=. On macOS or
 Linux, make it executable with =chmod +x marksman=.
 
-** Ghostel
+*** Ghostel
 
 Run =M-x ghostel= to open a terminal. Ghostel requires Emacs dynamic module
 support. On first use, it offers to download a prebuilt native module or build
@@ -246,7 +246,7 @@ Zig 0.17.x. See the [[https://github.com/dakra/ghostel#requirements][Ghostel req
 The module is stored under =user-emacs-directory= so Elpaca rebuilds do not
 remove it.
 
-** Agent Shell
+*** Agent Shell
 
 Run =M-x agent-shell= to choose Codex or OpenCode. Agent Shell and its Emacs
 dependencies are installed by Elpaca. Install and authenticate the agents
@@ -265,7 +265,7 @@ the same project.
 Agent Shell stores transcripts and screenshots under =user-emacs-directory= in
 =agent-shell/=, separated by project.
 
-** Updating
+*** Updating
 
 To update the repository, check for local changes and run:
 
@@ -274,6 +274,6 @@ cd ~/.emacs.d
 git pull
 #+end_src
 
-* License
+** License
 
 This project is licensed under the MIT License. See [[file:LICENSE][LICENSE]] for details.
