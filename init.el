@@ -3,6 +3,14 @@
 (when (version< emacs-version "31.1")
   (error "This configuration requires Emacs 31.1 or later"))
 
+;; Add Homebrew's CA bundle when it is available.
+(require 'gnutls)
+(dolist (prefix (delete-dups (delq nil (list (getenv "HOMEBREW_PREFIX")
+                                             "/opt/homebrew" "/usr/local"))))
+  (let ((cert (expand-file-name "etc/ca-certificates/cert.pem" prefix)))
+    (when (file-readable-p cert)
+      (add-to-list 'gnutls-trustfiles cert t))))
+
 ;;; Package management
 
 ;; Install Elpaca ( https://github.com/progfolio/elpaca )
