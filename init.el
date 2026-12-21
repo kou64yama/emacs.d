@@ -68,6 +68,14 @@
   (elpaca-use-package-mode))
 (elpaca-wait)
 
+;; Import the shell environment before configuring external tools.
+(use-package exec-path-from-shell
+  :ensure (:host github :repo "purcell/exec-path-from-shell" :wait t)
+  :demand t
+  :config
+  (when (or (daemonp) (memq window-system '(mac ns x pgtk)))
+    (exec-path-from-shell-initialize)))
+
 ;;; Editing and appearance
 
 ;; Center text in the current buffer.

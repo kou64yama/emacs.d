@@ -137,6 +137,14 @@ it continues to work in the normal command loop.
 Doom Modeline shows buffer and editor status in the mode line. Its graphical
 icons require Symbols Nerd Font Mono; install it with =M-x nerd-icons-install-fonts=.
 
+** Shell environment
+
+On graphical Emacs and when running as a daemon, =exec-path-from-shell=
+copies =PATH= and =MANPATH= from the user's shell at startup. This also updates
+Emacs's =exec-path= so it can find commands installed through the shell
+environment. Shell startup files must export these variables. Terminal Emacs
+instead inherits its environment from the launching terminal.
+
 ** Package versions
 
 =elpaca-lock.el= records Elpaca package recipes and Git commits, including
