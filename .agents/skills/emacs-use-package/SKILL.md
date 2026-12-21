@@ -31,10 +31,10 @@ and configuration.
   queued packages or their configuration have completed during init; use the
   appropriate Elpaca synchronization mechanism when a dependency requires it.
 
-Use the `emacs-invoke` skill to verify the declaration in a suitable Emacs
-environment. A clean batch session can check built-in features, but does not
-establish that Elpaca integration or graphical behavior works. Report any
-environment or startup path that could not be checked.
+Verify the declaration in a suitable Emacs environment. A clean batch session
+can check built-in features, but does not establish that Elpaca integration or
+graphical behavior works. Report any environment or startup path that could not
+be checked.
 
 ## References
 
