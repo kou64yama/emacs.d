@@ -128,6 +128,12 @@ frames can use the full palette. The terminal and the entire connection,
 including any terminal multiplexer or remote connection, must support True
 Color. Configure other daemon launch methods accordingly.
 
+KKP enables enhanced keyboard input in compatible terminal frames. The
+terminal and any terminal multiplexer or remote connection must support the
+Kitty keyboard protocol. Run =M-x kkp-status= to check the selected terminal.
+While KKP is active, =C-g= cannot interrupt a blocking synchronous subprocess;
+it continues to work in the normal command loop.
+
 Doom Modeline shows buffer and editor status in the mode line. Its graphical
 icons require Symbols Nerd Font Mono; install it with =M-x nerd-icons-install-fonts=.
 

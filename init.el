@@ -107,6 +107,13 @@
 ;; Enable mouse input in compatible terminal frames.
 (xterm-mouse-mode 1)
 
+;; Enable the Kitty keyboard protocol in compatible terminals.
+(use-package kkp
+  :ensure (:host github :repo "benotn/kkp")
+  :demand t
+  :config
+  (global-kkp-mode 1))
+
 ;; Insert matching delimiters automatically.
 (use-package elec-pair
   :ensure nil

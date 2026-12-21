@@ -1,4 +1,5 @@
-((olivetti :source "elpaca-menu-lock-file" :recipe (:package "olivetti" :repo "rnkn/olivetti" :host github :type git :protocol https :files (:defaults) :ref "d2ccae56b442d9c5b06dd2481057abbd7eb82551"))
+((kkp :source "elpaca-menu-lock-file" :recipe (:package "kkp" :repo "benotn/kkp" :host github :type git :protocol https :files (:defaults) :ref "f6e9f8166995591a3ac1f62c79deebe93865ac49"))
+ (olivetti :source "elpaca-menu-lock-file" :recipe (:package "olivetti" :repo "rnkn/olivetti" :host github :type git :protocol https :files (:defaults) :ref "d2ccae56b442d9c5b06dd2481057abbd7eb82551"))
  (markdown-mode :source "elpaca-menu-lock-file" :recipe (:package "markdown-mode" :repo "jrblevin/markdown-mode" :host github :type git :protocol https :files (:defaults) :ref "f5d520b3ee7722dd2231ab586ba51d8eb166e49b"))
  (drag-stuff :source "elpaca-menu-lock-file" :recipe (:package "drag-stuff" :repo "rejeep/drag-stuff.el" :host github :type git :protocol https :files (:defaults) :ref "6d06d846cd37c052d79acd0f372c13006aa7e7c8"))
  (expand-region :source "elpaca-menu-lock-file" :recipe (:package "expand-region" :repo "magnars/expand-region.el" :host github :type git :protocol https :files (:defaults) :ref "351279272330cae6cecea941b0033a8dd8bcc4e8"))
