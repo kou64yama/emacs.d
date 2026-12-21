@@ -123,6 +123,11 @@ Catppuccin follows the macOS appearance, using Latte in light mode and Mocha
 in dark mode. Changes may take up to five seconds to appear. On other systems,
 Catppuccin uses its default Mocha flavor.
 
+The supplied macOS daemon LaunchAgent sets =COLORTERM=truecolor= so terminal
+frames can use the full palette. The terminal and the entire connection,
+including any terminal multiplexer or remote connection, must support True
+Color. Configure other daemon launch methods accordingly.
+
 Doom Modeline shows buffer and editor status in the mode line. Its graphical
 icons require Symbols Nerd Font Mono; install it with =M-x nerd-icons-install-fonts=.
 

@@ -4,6 +4,11 @@
   <dict>
     <key>Label</key>
     <string>org.gnu.emacs.daemon</string>
+    <key>EnvironmentVariables</key>
+    <dict>
+      <key>COLORTERM</key>
+      <string>truecolor</string>
+    </dict>
     <key>ProgramArguments</key>
     <array>
       <string>/opt/homebrew/bin/emacs</string>
