@@ -18,7 +18,7 @@ For specific features, install the following as needed:
 - Symbols Nerd Font Mono for graphical completion icons, or a Nerd Font
   configured in the terminal for terminal completion icons
 - Tree-sitter support in Emacs and a C compiler for building grammars
-- Node.js and npm for the Bash language server
+- Node.js 22.22.1 or later and npm for the Bash and web language servers
 - SQLite support in Emacs for Org-roam
 
 ** Steps
@@ -216,15 +216,21 @@ Markdown files open in Markdown mode. Use =C-c C-h= to see its editing
 commands. HTML preview and export require a Markdown processor available on
 Emacs's =exec-path=; customize =markdown-command= if needed.
 
-Emacs enables its available Tree-sitter modes and installs missing grammars
+Emacs enables Tree-sitter modes for Bash, TypeScript, TSX, JavaScript, JSON,
+HTML, and CSS, and installs missing grammars
 when needed. Installing a grammar requires network access, Git and a C compiler,
 and may delay opening a file. If installation fails, Emacs may warn or fail to
-enable the mode. The Bash grammar source and release tag are configured in
+enable the mode. Grammar sources and release tags are configured in
 =init.el=; installed grammars are not automatically updated when the tag changes.
 
 Eglot starts automatically in =bash-ts-mode=. It runs the pinned
 =bash-language-server= package via =npx=, which downloads the package when
 needed. This requires network access and =npx= on Emacs's =exec-path=.
+For TypeScript, TSX, and JavaScript, Eglot uses =typescript-language-server=
+5.3.0 and TypeScript 5.9.3. For JSON, HTML, and CSS, it uses the respective
+servers from =vscode-langservers-extracted= 4.10.0. These packages also run
+through =npx= and are downloaded when needed. The TypeScript server may use
+the TypeScript version supplied by the project being edited.
 Eglot also starts automatically in =markdown-mode= and runs Marksman.
 Install the 2026-12-18 release from the [[https://github.com/artempyanykh/marksman/releases/tag/2026-12-18][Marksman releases page]]: download
 the executable for your operating system, rename it to =marksman= (or
