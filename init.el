@@ -367,6 +367,7 @@
 
 (use-package org
   :ensure nil
+  :hook (org-mode . olivetti-mode)
   :bind (("C-c a" . org-agenda)
          ("C-c c" . org-capture))
   :init
@@ -453,6 +454,7 @@
 ;; Edit Markdown files.
 (use-package markdown-mode
   :ensure (:host github :repo "jrblevin/markdown-mode")
+  :hook (markdown-mode . olivetti-mode)
   :custom
   (markdown-header-scaling t)
   (markdown-enable-math t)
@@ -492,6 +494,9 @@
 (use-package agent-shell
   :ensure (:host github :repo "xenodium/agent-shell")
   :commands (agent-shell agent-shell-resume-session agent-shell-restore-all-sessions)
+  :hook ((agent-shell-mode . olivetti-mode)
+         (agent-shell-viewport-edit-mode . olivetti-mode)
+         (agent-shell-viewport-view-mode . olivetti-mode))
   :custom
   (agent-shell-agent-configs '(agent-shell-openai-make-codex-config
                                agent-shell-opencode-make-agent-config))

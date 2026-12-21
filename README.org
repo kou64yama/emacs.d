@@ -116,8 +116,8 @@ selected lines simultaneously; press =RET= to finish editing.
 
 ** Appearance
 
-Use =M-x olivetti-mode= to center the text in the current buffer. Run it
-again to restore the original layout.
+Olivetti centers text automatically in Markdown, Org, Agent Shell, and Agent
+Shell viewport buffers. Use =M-x olivetti-mode= to toggle it in any buffer.
 
 Catppuccin follows the macOS appearance, using Latte in light mode and Mocha
 in dark mode. Changes may take up to five seconds to appear. On other systems,
