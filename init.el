@@ -385,6 +385,15 @@
   (unless (file-exists-p (car org-agenda-files))
     (write-region "" nil (car org-agenda-files) nil 'silent nil 'excl)))
 
+(use-package alert
+  :ensure (:host github :repo "jwiegley/alert")
+  :if (eq system-type 'darwin)
+  :demand t
+  :load-path (lambda () (expand-file-name "lisp" user-emacs-directory))
+  :config
+  (require 'org-agenda-alert)
+  (my/org-agenda-alert-start))
+
 (use-package org-ql
   :ensure (:host github :repo "alphapapa/org-ql")
   :commands (org-ql-search))

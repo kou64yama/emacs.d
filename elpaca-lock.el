@@ -1,4 +1,7 @@
-((exec-path-from-shell :source "elpaca-menu-lock-file" :recipe (:package "exec-path-from-shell" :repo "purcell/exec-path-from-shell" :host github :type git :protocol https :files (:defaults) :wait t :ref "6146fdc16e9882df270be7e58ae8d628032d6bc4"))
+((alert :source "elpaca-menu-lock-file" :recipe (:package "alert" :repo "jwiegley/alert" :host github :type git :protocol https :files (:defaults) :ref "31fc56855289d0846e73d7ca9b84b628aeac16a0"))
+ (gntp :source "elpaca-menu-lock-file" :recipe (:package "gntp" :repo "tekai/gntp.el" :host github :type git :protocol https :files (:defaults) :ref "767571135e2c0985944017dc59b0be79af222ef5"))
+ (log4e :source "elpaca-menu-lock-file" :recipe (:package "log4e" :repo "aki2o/log4e" :host github :type git :protocol https :files (:defaults) :ref "6d71462df9bf595d3861bfb328377346aceed422"))
+ (exec-path-from-shell :source "elpaca-menu-lock-file" :recipe (:package "exec-path-from-shell" :repo "purcell/exec-path-from-shell" :host github :type git :protocol https :files (:defaults) :wait t :ref "6146fdc16e9882df270be7e58ae8d628032d6bc4"))
  (kkp :source "elpaca-menu-lock-file" :recipe (:package "kkp" :repo "benotn/kkp" :host github :type git :protocol https :files (:defaults) :ref "f6e9f8166995591a3ac1f62c79deebe93865ac49"))
  (olivetti :source "elpaca-menu-lock-file" :recipe (:package "olivetti" :repo "rnkn/olivetti" :host github :type git :protocol https :files (:defaults) :ref "d2ccae56b442d9c5b06dd2481057abbd7eb82551"))
  (markdown-mode :source "elpaca-menu-lock-file" :recipe (:package "markdown-mode" :repo "jrblevin/markdown-mode" :host github :type git :protocol https :files (:defaults) :ref "f5d520b3ee7722dd2231ab586ba51d8eb166e49b"))

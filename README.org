@@ -159,6 +159,24 @@ write the lock file again. Review the resulting changes before committing them.
 Elpaca and =elpaca-use-package= share a source repository, so update them
 together.
 
+*** Agenda notifications
+
+On macOS, timed agenda entries with an =APPT_WARNTIME= property send one OS
+notification that many minutes before the event.  For example:
+
+#+begin_example
+* TODO Meeting
+  SCHEDULED: <2027-01-12 Tue 10:00>
+  :PROPERTIES:
+  :APPT_WARNTIME: 15
+  :END:
+#+end_example
+
+The value must be a nonnegative whole number.  Entries without the property,
+completed entries, and entries without a time do not notify.  Emacs must be
+running, and macOS must allow notifications from the notification application.
+Missed notifications are not sent after sleep or after Emacs starts.
+
 *** Version control
 
 Press =C-x g= to open Magit's status buffer for the current Git repository.
