@@ -391,6 +391,8 @@
 
 (use-package org-modern
   :ensure (:host github :repo "minad/org-modern")
+  :custom
+  (org-modern-star 'replace)
   :hook ((org-mode . org-modern-mode)
          (org-agenda-finalize . org-modern-agenda)))
 
