@@ -377,9 +377,9 @@
         org-agenda-files (list (expand-file-name "inbox.org" org-directory)
                                (expand-file-name "tasks.org" org-directory))
         org-capture-templates
-        `(("i" "Inbox" entry (file (expand-file-name "inbox.org" org-directory))
+        `(("i" "Inbox" entry (file ,(expand-file-name "inbox.org" org-directory))
            "* %?\n")
-          ("t" "Task" entry (file (expand-file-name "tasks.org" org-directory))
+          ("t" "Task" entry (file ,(expand-file-name "tasks.org" org-directory))
            "* TODO %?\n")))
   (make-directory org-directory t)
   (unless (file-exists-p (car org-agenda-files))
