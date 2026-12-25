@@ -20,8 +20,8 @@ For specific features, install the following as needed:
 - Tree-sitter support in Emacs and a C compiler for building grammars
 - Node.js 22.22.1 or later and npm for the Bash and web language servers
 - SQLite support in Emacs for Org-roam
-- Pandoc 3.15 for Markdown HTML preview and export; install it using the
-  instructions at https://pandoc.org/installing.html
+- Pandoc 3.15 for Markdown HTML preview and export;
+  install it using the instructions at https://pandoc.org/installing.html
 
 *** Steps
 
@@ -167,11 +167,11 @@ On macOS, timed agenda entries with an =APPT_WARNTIME= property send one OS
 notification that many minutes before the event.  For example:
 
 #+begin_example
-* TODO Meeting
-  SCHEDULED: <2027-01-12 Tue 10:00>
-  :PROPERTIES:
-  :APPT_WARNTIME: 15
-  :END:
+  * TODO Meeting
+    SCHEDULED: <2027-01-12 Tue 10:00>
+    :PROPERTIES:
+    :APPT_WARNTIME: 15
+    :END:
 #+end_example
 
 The value must be a nonnegative whole number.  Entries without the property,
