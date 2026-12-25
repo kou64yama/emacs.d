@@ -3,6 +3,8 @@
 (when (version< emacs-version "31.1")
   (error "This configuration requires Emacs 31.1 or later"))
 
+(add-to-list 'load-path (expand-file-name "lisp" user-emacs-directory))
+
 ;; Add Homebrew's CA bundle when it is available.
 (require 'gnutls)
 (dolist (prefix (delete-dups (delq nil (list (getenv "HOMEBREW_PREFIX")
@@ -160,7 +162,6 @@
 ;; Detect macOS appearance changes.
 (use-package macos-appearance
   :ensure nil
-  :load-path (lambda () (expand-file-name "lisp" user-emacs-directory))
   :hook (elpaca-after-init . macos-appearance-mode))
 
 ;; Keep Catppuccin in sync with the macOS light or dark appearance.
@@ -383,13 +384,22 @@
            "* TODO %?\n")))
   (make-directory org-directory t)
   (unless (file-exists-p (car org-agenda-files))
-    (write-region "" nil (car org-agenda-files) nil 'silent nil 'excl)))
+    (write-region "" nil (car org-agenda-files) nil 'silent nil 'excl))
+  :config
+  (defun my/org-html-style-head (_info)
+    "Return the Org stylesheet as an HTML style element.
+INFO is the export state supplied by Org."
+    (with-temp-buffer
+      (insert-file-contents (expand-file-name "css/org-export.css"
+                                              user-emacs-directory))
+      (concat "<style type=\"text/css\">\n" (buffer-string) "\n</style>")))
+  (setq org-html-head #'my/org-html-style-head
+        org-html-head-include-default-style nil))
 
 (use-package alert
   :ensure (:host github :repo "jwiegley/alert")
   :if (eq system-type 'darwin)
   :demand t
-  :load-path (lambda () (expand-file-name "lisp" user-emacs-directory))
   :config
   (require 'org-agenda-alert)
   (my/org-agenda-alert-start))

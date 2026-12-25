@@ -232,6 +232,11 @@ to select a file from the list.
 
 *** Language support
 
+In Org buffers, =C-c C-e h H= exports to an HTML buffer, =C-c C-e h h=
+exports an HTML file, and =C-c C-e h o= also opens the file. The standard Org
+HTML exporter embeds =css/org-export.css= in the document. Linked
+resources, such as images, remain separate files.
+
 Markdown files open in Markdown mode. Use =C-c C-h= to see its editing
 commands. HTML preview and export use Pandoc, which must be available on
 Emacs's =exec-path=. Pandoc generates a standalone HTML5 document and uses
