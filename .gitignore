@@ -11,8 +11,10 @@
 /agent/history
 /agent-shell/
 /eshell/history
+/eshell/lastdir
 /tramp
 /transient/history.el
+/url/cookies
 
 # Ghostel native module
 /ghostel/
