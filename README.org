@@ -20,6 +20,8 @@ For specific features, install the following as needed:
 - Tree-sitter support in Emacs and a C compiler for building grammars
 - Node.js 22.22.1 or later and npm for the Bash and web language servers
 - SQLite support in Emacs for Org-roam
+- Pandoc 3.15 for Markdown HTML preview and export; install it using the
+  instructions at https://pandoc.org/installing.html
 
 *** Steps
 
@@ -231,8 +233,15 @@ to select a file from the list.
 *** Language support
 
 Markdown files open in Markdown mode. Use =C-c C-h= to see its editing
-commands. HTML preview and export require a Markdown processor available on
-Emacs's =exec-path=; customize =markdown-command= if needed.
+commands. HTML preview and export use Pandoc, which must be available on
+Emacs's =exec-path=. Pandoc generates a standalone HTML5 document and uses
+=markdown-css-paths= to embed =css/markdown-preview.css= in the document.
+Pandoc also embeds other linked resources, including images, and may fetch
+remote resources during conversion. EWW may not render all CSS styles; use a
+graphical browser to see the full styling.
+Live preview (=C-c C-c l=) writes HTML to a temporary file and deletes it
+when the preview closes. Normal export (=C-c C-c e=) writes an HTML file
+beside the Markdown file.
 
 Emacs enables Tree-sitter modes for Bash, TypeScript, TSX, JavaScript, JSON,
 HTML, and CSS, and installs missing grammars

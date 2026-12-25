@@ -467,10 +467,26 @@
   :ensure (:host github :repo "jrblevin/markdown-mode")
   :hook (markdown-mode . olivetti-mode)
   :custom
+  (markdown-css-paths (list (expand-file-name "css/markdown-preview.css" user-emacs-directory)))
+  (markdown-command
+   (append '("pandoc" "--from=markdown" "--to=html5" "--standalone" "--embed-resources")
+           (mapcar (lambda (path) (concat "--css=" path)) markdown-css-paths)))
   (markdown-header-scaling t)
   (markdown-enable-math t)
   (markdown-enable-html t)
-  (markdown-fontify-code-blocks-natively t))
+  (markdown-fontify-code-blocks-natively t)
+  (markdown-live-preview-delete-export 'delete-on-destroy)
+  :config
+  (defvar-local my-markdown-live-preview-file nil
+    "Temporary HTML file for the current Markdown buffer's live preview.")
+  (defun my-markdown-live-preview-filename ()
+    "Return a temporary HTML filename for the current Markdown buffer."
+    (when buffer-file-name
+      (or my-markdown-live-preview-file
+          (setq my-markdown-live-preview-file
+                (make-temp-file "markdown-preview-" nil ".html")))))
+  (advice-add 'markdown-live-preview-get-filename :override
+              #'my-markdown-live-preview-filename))
 
 ;; Configure the built-in parser and language client.
 (use-package treesit
