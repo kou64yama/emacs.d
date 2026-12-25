@@ -475,6 +475,11 @@
   (markdown-fontify-code-blocks-natively t)
   (markdown-live-preview-delete-export 'delete-on-destroy)
   :config
+  (defun my-markdown-restore-header-scaling (_theme)
+    "Restore Markdown heading scaling after enabling THEME."
+    (when markdown-header-scaling
+      (markdown-update-header-faces markdown-header-scaling)))
+  (add-hook 'enable-theme-functions #'my-markdown-restore-header-scaling)
   (defun my-markdown-pandoc (begin end output-buffer)
     "Convert Markdown between BEGIN and END to HTML in OUTPUT-BUFFER."
     (let* ((title (if buffer-file-name
