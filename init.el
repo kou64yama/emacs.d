@@ -468,15 +468,30 @@
   :hook (markdown-mode . olivetti-mode)
   :custom
   (markdown-css-paths (list (expand-file-name "css/markdown-preview.css" user-emacs-directory)))
-  (markdown-command
-   (append '("pandoc" "--from=markdown" "--to=html5" "--standalone" "--embed-resources")
-           (mapcar (lambda (path) (concat "--css=" path)) markdown-css-paths)))
+  (markdown-command #'my-markdown-pandoc)
   (markdown-header-scaling t)
   (markdown-enable-math t)
   (markdown-enable-html t)
   (markdown-fontify-code-blocks-natively t)
   (markdown-live-preview-delete-export 'delete-on-destroy)
   :config
+  (defun my-markdown-pandoc (begin end output-buffer)
+    "Convert Markdown between BEGIN and END to HTML in OUTPUT-BUFFER."
+    (let* ((title (if buffer-file-name
+                      (file-name-base buffer-file-name)
+                    (buffer-name)))
+           (args (append '("--from=markdown" "--to=html5" "--standalone"
+                           "--embed-resources")
+                         (list (concat "--lua-filter="
+                                       (expand-file-name "pandoc/markdown-title.lua"
+                                                         user-emacs-directory))
+                               (concat "--metadata=preview-fallback-title:" title))
+                         (mapcar (lambda (path) (concat "--css=" path))
+                                 markdown-css-paths)))
+           (status (apply #'call-process-region begin end "pandoc" nil
+                          (list output-buffer nil) nil args)))
+      (unless (eq status 0)
+        (user-error "Pandoc failed with exit code %s" status))))
   (defvar-local my-markdown-live-preview-file nil
     "Temporary HTML file for the current Markdown buffer's live preview.")
   (defun my-markdown-live-preview-filename ()
