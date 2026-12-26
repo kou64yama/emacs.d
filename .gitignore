@@ -2,6 +2,7 @@
 *~
 
 # Emacs session state
+/.org-id-locations
 /bookmarks.eld
 /history
 /org-roam.db
