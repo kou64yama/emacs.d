@@ -43,6 +43,13 @@ and restart Emacs.
 Emacs backup files are disabled in this configuration. Auto-save remains
 enabled and is separate from backup files.
 
+*** Notifications
+
+The =alert= package uses macOS notifications on macOS and =libnotify= on
+GNU/Linux.  On GNU/Linux, =notify-send= must be available on =PATH=; otherwise
+=alert= falls back to displaying a message in Emacs.  Other systems retain the
+package's default notification style.
+
 *** Emacs daemon on macOS
 
 The supplied =contrib/org.gnu.emacs.daemon.plist= runs Emacs as a per-user LaunchAgent.
@@ -163,20 +170,21 @@ together.
 
 *** Agenda notifications
 
-On macOS, timed agenda entries with an =APPT_WARNTIME= property send one OS
-notification that many minutes before the event.  For example:
+Timed agenda entries with an =APPT_WARNTIME= property send one alert that many
+minutes before the event, using the notification settings above.  For example:
 
 #+begin_example
   * TODO Meeting
-    SCHEDULED: <2027-01-12 Tue 10:00>
-    :PROPERTIES:
-    :APPT_WARNTIME: 15
-    :END:
+  SCHEDULED: <2027-01-12 Tue 10:00>
+  :PROPERTIES:
+  :APPT_WARNTIME: 15
+  :END:
 #+end_example
 
 The value must be a nonnegative whole number.  Entries without the property,
 completed entries, and entries without a time do not notify.  Emacs must be
-running, and macOS must allow notifications from the notification application.
+running.  On macOS, notifications must also be allowed for the notification
+application.
 Missed notifications are not sent after sleep or after Emacs starts.
 
 *** Version control

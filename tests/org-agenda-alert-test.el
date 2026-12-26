@@ -47,6 +47,6 @@
       (my/org-agenda-alert--deliver 'late (time-subtract now (seconds-to-time 61)) "Late")
       (should (= 1 (length calls)))
       (should (equal (car (car calls)) "Hello"))
-      (should (eq (plist-get (cdr (car calls)) :style) 'osx-notifier)))))
+      (should (eq (plist-get (cdr (car calls)) :category) 'org-agenda)))))
 
 ;;; org-agenda-alert-test.el ends here

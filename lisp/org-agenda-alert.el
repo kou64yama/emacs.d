@@ -36,7 +36,7 @@
               (>= (float-time (time-subtract (current-time) time)) 60))
     (puthash key t my/org-agenda-alert-delivered)
     (condition-case err
-        (alert message :title "Org Agenda" :category 'org-agenda :style 'osx-notifier)
+        (alert message :title "Org Agenda" :category 'org-agenda)
       (error (display-warning 'org-agenda-alert (error-message-string err))))))
 
 (defun my/org-agenda-alert-refresh ()

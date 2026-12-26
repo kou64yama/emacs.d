@@ -78,6 +78,16 @@
   (when (or (daemonp) (memq window-system '(mac ns x pgtk)))
     (exec-path-from-shell-initialize)))
 
+;;; Notifications
+
+(use-package alert
+  :ensure (:host github :repo "jwiegley/alert")
+  :demand t
+  :config
+  (pcase system-type
+    ('darwin (setq alert-default-style 'osx-notifier))
+    ('gnu/linux (setq alert-default-style 'libnotify))))
+
 ;;; Editing and appearance
 
 ;; Center text in the current buffer.
@@ -396,12 +406,11 @@ INFO is the export state supplied by Org."
   (setq org-html-head #'my/org-html-style-head
         org-html-head-include-default-style nil))
 
-(use-package alert
-  :ensure (:host github :repo "jwiegley/alert")
-  :if (eq system-type 'darwin)
+(use-package org-agenda-alert
+  :ensure nil
+  :after alert
   :demand t
   :config
-  (require 'org-agenda-alert)
   (my/org-agenda-alert-start))
 
 (use-package org-ql
