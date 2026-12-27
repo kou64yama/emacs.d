@@ -49,4 +49,21 @@
       (should (equal (car (car calls)) "Hello"))
       (should (eq (plist-get (cdr (car calls)) :category) 'org-agenda)))))
 
+(ert-deftest my/org-agenda-alert-releases-only-new-agenda-buffers ()
+  (let* ((new-file (make-temp-file "agenda-new" nil ".org"))
+         (open-file (make-temp-file "agenda-open" nil ".org"))
+         (org-agenda-files (list new-file open-file))
+         (my/org-agenda-alert-timers nil)
+         (my/org-agenda-alert-delivered (make-hash-table :test #'equal))
+         (open-buffer (find-file-noselect open-file)))
+    (unwind-protect
+        (progn
+          (my/org-agenda-alert-refresh)
+          (should-not (get-file-buffer new-file))
+          (should (eq open-buffer (get-file-buffer open-file))))
+      (when-let* ((buffer (get-file-buffer new-file))) (kill-buffer buffer))
+      (when (buffer-live-p open-buffer) (kill-buffer open-buffer))
+      (delete-file new-file)
+      (delete-file open-file))))
+
 ;;; org-agenda-alert-test.el ends here

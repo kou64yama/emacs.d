@@ -18,7 +18,7 @@
   (let ((maximum 0))
     (dolist (file files)
       (when (file-readable-p file)
-        (with-current-buffer (find-file-noselect file)
+        (with-current-buffer (org-get-agenda-file-buffer file)
           (org-with-wide-buffer
            (org-map-entries
             (lambda ()
@@ -44,7 +44,8 @@
   (interactive)
   (mapc #'cancel-timer my/org-agenda-alert-timers)
   (setq my/org-agenda-alert-timers nil)
-  (let* ((files (org-agenda-files t))
+  (let* ((org-agenda-new-buffers nil)
+         (files (org-agenda-files t))
          (max-minutes (my/org-agenda-alert--max-warning files))
          (today (calendar-absolute-from-gregorian (calendar-current-date)))
          (days (+ 2 (/ max-minutes 1440)))
@@ -53,8 +54,7 @@
          (org-deadline-warning-days 0)
          (org-agenda-skip-scheduled-if-done t)
          (org-agenda-skip-deadline-if-done t)
-         (org-agenda-skip-timestamp-if-done t)
-         (org-agenda-new-buffers nil))
+         (org-agenda-skip-timestamp-if-done t))
     (clrhash my/org-agenda-alert-delivered)
     (dotimes (offset days)
       (let* ((date (calendar-gregorian-from-absolute (+ today offset)))
