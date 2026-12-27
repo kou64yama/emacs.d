@@ -99,6 +99,7 @@
 (use-package emacs
   :ensure nil
   :custom
+  (column-number-mode t)
   (fill-column 80)
   (indent-tabs-mode nil)
   (make-backup-files nil)
