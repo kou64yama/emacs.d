@@ -77,6 +77,19 @@ LaunchAgent processes do not necessarily inherit the shell's environment. In
 particular, commands installed outside the agent's =PATH= may need to be added
 to Emacs's =exec-path= or the agent's environment.
 
+If a Ghostty terminal frame reports =Terminal type xterm-ghostty is not
+defined=, the daemon may not have access to Ghostty's terminfo directory.
+From a Ghostty terminal, install its entry in the user's terminfo database:
+
+#+begin_src sh
+mkdir -p ~/.terminfo
+infocmp -x xterm-ghostty | tic -x -o "$HOME/.terminfo" -
+#+end_src
+
+On macOS before Sonoma, use a recent =infocmp= (for example, from Homebrew
+ncurses), as described in the [[https://ghostty.org/docs/help/terminfo][Ghostty terminfo documentation]]. Repeat the
+installation after updating Ghostty if its terminfo entry changes.
+
 To stop the daemon and unload the agent, run:
 
 #+begin_src sh
