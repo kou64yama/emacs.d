@@ -390,9 +390,9 @@
                                (expand-file-name "tasks.org" org-directory))
         org-capture-templates
         `(("i" "Inbox" entry (file ,(expand-file-name "inbox.org" org-directory))
-           "* %?\n")
+           "* %?\n:PROPERTIES:\n:ID: %(progn (require 'org-id) (let ((org-id-method 'uuid)) (org-id-new)))\n:END:\n")
           ("t" "Task" entry (file ,(expand-file-name "tasks.org" org-directory))
-           "* TODO %?\n")))
+           "* TODO %?\n:PROPERTIES:\n:ID: %(progn (require 'org-id) (let ((org-id-method 'uuid)) (org-id-new)))\n:END:\n")))
   (make-directory org-directory t)
   (unless (file-exists-p (car org-agenda-files))
     (write-region "" nil (car org-agenda-files) nil 'silent nil 'excl))
