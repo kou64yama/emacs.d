@@ -548,11 +548,12 @@ INFO is the export state supplied by Org."
      (html "https://github.com/tree-sitter/tree-sitter-html" "v0.23.2")
      (javascript "https://github.com/tree-sitter/tree-sitter-javascript" "v0.25.0")
      (json "https://github.com/tree-sitter/tree-sitter-json" "v0.24.8")
+     (toml "https://github.com/tree-sitter-grammars/tree-sitter-toml" "v0.7.0")
      (tsx "https://github.com/tree-sitter/tree-sitter-typescript" "v0.23.2" "tsx/src")
      (typescript "https://github.com/tree-sitter/tree-sitter-typescript" "v0.23.2" "typescript/src")))
   (treesit-auto-install-grammar 'always)
   (treesit-enabled-modes '(bash-ts-mode css-ts-mode js-ts-mode json-ts-mode
-                           mhtml-ts-mode tsx-ts-mode typescript-ts-mode)))
+                           mhtml-ts-mode toml-ts-mode tsx-ts-mode typescript-ts-mode)))
 
 (use-package eglot
   :ensure nil
@@ -561,17 +562,19 @@ INFO is the export state supplied by Org."
          (js-ts-mode . eglot-ensure)
          (json-ts-mode . eglot-ensure)
          (mhtml-ts-mode . eglot-ensure)
+         (toml-ts-mode . eglot-ensure)
          (tsx-ts-mode . eglot-ensure)
          (typescript-ts-mode . eglot-ensure)
          (markdown-mode . eglot-ensure))
-  :custom
-  (eglot-server-programs
+  :config
+  (setq eglot-server-programs
    '((bash-ts-mode . ("npx" "--yes" "--package=bash-language-server@5.8.1" "bash-language-server" "start"))
      ((js-ts-mode tsx-ts-mode typescript-ts-mode) .
       ("npx" "--yes" "--package=typescript-language-server@5.3.0" "--package=typescript@5.9.3" "typescript-language-server" "--stdio"))
      (css-ts-mode . ("npx" "--yes" "--package=vscode-langservers-extracted@4.10.0" "vscode-css-language-server" "--stdio"))
      (json-ts-mode . ("npx" "--yes" "--package=vscode-langservers-extracted@4.10.0" "vscode-json-language-server" "--stdio"))
      (mhtml-ts-mode . ("npx" "--yes" "--package=vscode-langservers-extracted@4.10.0" "vscode-html-language-server" "--stdio"))
+     (toml-ts-mode . ("uvx" "tombi@1.12.9" "lsp"))
      (markdown-mode . ("marksman" "server")))))
 
 ;;; Terminal

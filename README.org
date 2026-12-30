@@ -19,6 +19,8 @@ For specific features, install the following as needed:
   configured in the terminal for terminal completion icons
 - Tree-sitter support in Emacs and a C compiler for building grammars
 - Node.js 22.22.1 or later and npm for the Bash and web language servers
+- uv and Python 3.10 or later for the TOML language server;
+  install uv using the instructions at https://docs.astral.sh/uv/getting-started/installation/
 - SQLite support in Emacs for Org-roam
 - Pandoc 3.15 for Markdown HTML preview and export;
   install it using the instructions at https://pandoc.org/installing.html
@@ -271,7 +273,7 @@ Live preview (=C-c C-c l=) writes HTML to a temporary file and deletes it
 when the preview closes. Normal export (=C-c C-c e=) writes an HTML file
 beside the Markdown file.
 
-Emacs enables Tree-sitter modes for Bash, TypeScript, TSX, JavaScript, JSON,
+Emacs enables Tree-sitter modes for Bash, TypeScript, TSX, JavaScript, JSON, TOML,
 HTML, and CSS, and installs missing grammars
 when needed. Installing a grammar requires network access, Git and a C compiler,
 and may delay opening a file. If installation fails, Emacs may warn or fail to
@@ -286,6 +288,8 @@ For TypeScript, TSX, and JavaScript, Eglot uses =typescript-language-server=
 servers from =vscode-langservers-extracted= 4.10.0. These packages also run
 through =npx= and are downloaded when needed. The TypeScript server may use
 the TypeScript version supplied by the project being edited.
+For TOML, Eglot runs Tombi 1.12.9 via =uvx=. The =uvx= executable must be on
+Emacs's =exec-path=, and downloading the package requires network access.
 Eglot also starts automatically in =markdown-mode= and runs Marksman.
 Install the 2026-12-18 release from the [[https://github.com/artempyanykh/marksman/releases/tag/2026-12-18][Marksman releases page]]: download
 the executable for your operating system, rename it to =marksman= (or
